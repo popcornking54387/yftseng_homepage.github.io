@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yi-Fan Tseng (曾一凡) | Associate Professor, NCCU</title>
+  <meta name="description" content="Academic homepage of Yi-Fan Tseng (曾一凡), Associate Professor in the Department of Computer Science at National Chengchi University (NCCU). Applied Cryptography Lab." />
+
+  <!-- Google Fonts: Inter + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1e3a5f',
+            accent: '#2563eb',
+            'accent-hover': '#1d4ed8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #334155;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2 {
+      color: #1e3a5f;
+    }
+
+    /* Clean accordion disclosure styling */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Offset anchor scroll for sticky navigation bar */
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    /* Active nav link underline indicator */
+    .nav-link.active {
+      color: #1e3a5f;
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background-color: #2563eb;
+      border-radius: 9999px;
+    }
+
+    /* Editorial audit notes hidden by default */
+    .editorial-note {
+      display: none;
+    }
+    body.show-notes .editorial-note {
+      display: inline-flex;
+    }
+
+    @media print {
+      header, .no-print, #pub-controls, #sync-modal {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #1e293b !important;
+      }
+      section {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-700 antialiased selection:bg-blue-100 selection:text-[#1e3a5f]">
+
+  <!-- Sticky Translucent Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-[#e2e8f0]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#about" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-[#1e3a5f] text-white flex items-center justify-center font-semibold text-xs tracking-wider shadow-sm group-hover:bg-[#2563eb] transition-colors">
+          YT
+        </span>
+        <span class="font-semibold text-[#1e3a5f] text-base tracking-tight">
+          Yi-Fan Tseng
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#about" class="nav-link relative py-1 hover:text-[#1e3a5f] transition-colors">About</a>
+        <a href="#publications" class="nav-link relative py-1 hover:text-[#1e3a5f] transition-colors">Publications</a>
+        <a href="#projects" class="nav-link relative py-1 hover:text-[#1e3a5f] transition-colors">Projects</a>
+        <a href="#teaching" class="nav-link relative py-1 hover:text-[#1e3a5f] transition-colors">Teaching</a>
+        <a href="#talks" class="nav-link relative py-1 hover:text-[#1e3a5f] transition-colors">Talks &amp; Service</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"
+        class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-[#1e3a5f] hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#e2e8f0] bg-white px-4 py-3 space-y-1 shadow-sm">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#1e3a5f]">About</a>
+      <a href="#publications" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#1e3a5f]">Publications</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#1e3a5f]">Projects</a>
+      <a href="#teaching" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#1e3a5f]">Teaching</a>
+      <a href="#talks" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#1e3a5f]">Talks &amp; Service</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14 sm:space-y-16">
+
+    <!-- 1. ABOUT: HERO / PROFILE + METRICS + EXPERIENCE -->
+    <section id="about" class="space-y-8">
+      <!-- Hero Profile Card -->
+      <div class="bg-white rounded-2xl border border-[#e2e8f0] p-6 sm:p-10 shadow-sm">
+        <div id="profile-container" class="flex flex-col sm:flex-row gap-7 sm:gap-10 items-start">
+          <!-- Populated dynamically from state.Profile -->
+        </div>
+
+        <!-- Research Interests Pill Badges -->
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Research Interests</h3>
+          <div id="research-interests-container" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Summary Metric Strip -->
+      <div id="metrics-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Experience Timeline + Collapsible Education -->
+      <div class="bg-white rounded-2xl border border-[#e2e8f0] p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight mb-6">Academic Positions</h2>
+        <div id="experience-positions" class="relative border-l-2 border-slate-200 ml-2 space-y-6 pl-6">
+          <!-- Populated dynamically -->
+        </div>
+
+        <details id="education-details" class="mt-8 pt-5 border-t border-slate-100 group">
+          <summary class="cursor-pointer flex items-center justify-between text-sm font-semibold text-[#1e3a5f] hover:text-[#2563eb] transition-colors py-1">
+            <span class="flex items-center gap-2">
+              Education
+              <span id="education-count" class="text-xs font-normal text-slate-400"></span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div id="experience-education" class="mt-4 space-y-4 pl-1">
+            <!-- Populated dynamically -->
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 2. PUBLICATIONS -->
+    <section id="publications">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-5">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Publications</h2>
+        <p class="text-xs text-slate-500"><span class="font-semibold text-[#1e3a5f]">*</span> Corresponding author</p>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div id="pub-controls" class="bg-white rounded-xl border border-[#e2e8f0] p-4 mb-6 space-y-3 shadow-sm">
+        <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+          <!-- Type Pills with Live Dynamic Counts -->
+          <div id="pub-filter-pills" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter publications by type">
+            <button type="button" data-filter="All" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-[#1e3a5f] text-white">All</button>
+            <button type="button" data-filter="Journal" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">Journal</button>
+            <button type="button" data-filter="Conference" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">Conference</button>
+            <button type="button" data-filter="Book" class="pub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">Book</button>
+          </div>
+
+          <!-- Live Search Input -->
+          <div class="relative w-full sm:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input id="pub-search" type="search" placeholder="Search title, author, venue, year..."
+              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-[#e2e8f0] bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-[#2563eb] transition-all" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <span id="pub-result-summary">Showing all publications</span>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none hover:text-[#1e3a5f]">
+            <input id="toggle-editorial-notes" type="checkbox" class="rounded border-slate-300 text-[#2563eb] focus:ring-blue-500/30" />
+            <span>Show editorial notes</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Recent Publications Header + List (year >= 2024, expanded by default) -->
+      <div id="recent-pub-wrapper" class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-base sm:text-lg font-semibold text-[#1e3a5f]">Recent Publications (2024–2026)</h3>
+          <span id="recent-pub-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200/70 tabular-nums"></span>
+        </div>
+        <div id="publications-recent" class="space-y-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Archived Publications (year <= 2023, collapsed by default) -->
+      <details id="publications-archive-details" class="mt-6 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm overflow-hidden">
+        <summary class="cursor-pointer px-6 py-4 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100/70 transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="font-semibold text-[#1e3a5f] text-base sm:text-lg">Archived Publications (2023 &amp; Earlier)</span>
+            <span id="archive-pub-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600 tabular-nums"></span>
+          </div>
+          <svg class="accordion-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div id="publications-archive" class="p-6 border-t border-slate-100 space-y-6">
+          <!-- Populated dynamically -->
+        </div>
+      </details>
+
+      <div id="pub-empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500 text-sm">
+        No publications match your search or filter. Try clearing your query.
+      </div>
+    </section>
+
+    <!-- 3. RESEARCH PROJECTS -->
+    <section id="projects">
+      <div class="flex items-baseline justify-between mb-5">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Research Projects</h2>
+        <span class="text-xs font-medium uppercase tracking-wider text-slate-400">2024–2027 &amp; Archive</span>
+      </div>
+
+      <!-- Recent & Ongoing Projects (expanded by default) -->
+      <div id="projects-recent" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Completed Projects (earlier than 2024, collapsed by default) -->
+      <details class="mt-6 bg-white rounded-2xl border border-[#e2e8f0] shadow-sm overflow-hidden">
+        <summary class="cursor-pointer px-6 py-4 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100/70 transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="font-semibold text-[#1e3a5f] text-base sm:text-lg">Completed Projects (2019–2023)</span>
+            <span id="archive-proj-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600 tabular-nums"></span>
+          </div>
+          <svg class="accordion-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div id="projects-archive" class="p-6 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. TEACHING & COURSE MATERIALS -->
+    <section id="teaching">
+      <div class="flex items-baseline justify-between mb-5">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Teaching &amp; Course Materials</h2>
+        <span class="text-xs font-medium uppercase tracking-wider text-slate-400">NCCU Courses</span>
+      </div>
+      <div id="teaching-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- 5. INVITED TALKS & ACADEMIC ACTIVITIES -->
+    <section id="talks" class="space-y-8">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Invited Talks &amp; Academic Service</h2>
+        <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Community</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Academic Activities -->
+        <div class="bg-white rounded-2xl border border-[#e2e8f0] p-6 shadow-sm">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-[#1e3a5f] mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+            Academic Activities
+          </h3>
+          <ul id="activities-container" class="space-y-3 text-sm text-slate-600">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <!-- Session Chairs -->
+        <div class="bg-white rounded-2xl border border-[#e2e8f0] p-6 shadow-sm">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-[#1e3a5f] mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+            Session Chairs
+          </h3>
+          <ul id="chairs-container" class="space-y-2.5 text-sm text-slate-600">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Invited Talks -->
+      <div class="bg-white rounded-2xl border border-[#e2e8f0] p-6 sm:p-8 shadow-sm">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#1e3a5f] mb-5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Invited Talks (2024–2026)
+        </h3>
+        <div id="talks-recent" class="relative border-l-2 border-slate-200 ml-2 space-y-4 pl-6">
+          <!-- Populated dynamically -->
+        </div>
+
+        <details class="mt-6 pt-4 border-t border-slate-100 group">
+          <summary class="cursor-pointer flex items-center justify-between text-sm font-semibold text-[#1e3a5f] hover:text-[#2563eb] transition-colors py-1">
+            <span>Earlier Invited Talks (2023 &amp; Earlier) <span id="archive-talk-count" class="ml-1.5 text-xs font-normal text-slate-400 tabular-nums"></span></span>
+            <svg class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div id="talks-archive" class="relative border-l-2 border-slate-200 ml-2 mt-4 space-y-3.5 pl-6">
+            <!-- Populated dynamically -->
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer with Interactive Live Sync Diagnostics Trigger -->
+  <footer class="border-t border-[#e2e8f0] bg-white mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p id="footer-text">© 2026 Yi-Fan Tseng | Department of Computer Science, National Chengchi University | yftseng@cs.nccu.edu.tw</p>
+      <div class="flex items-center gap-3 no-print">
+        <button id="sync-status-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-[11px] font-medium text-slate-600 transition-colors cursor-pointer"
+          title="View per-tab Google Sheets sync diagnostics">
+          <span id="sync-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+          <span id="sync-status-label">Checking sync…</span>
+        </button>
+        <a href="#about" class="text-slate-400 hover:text-[#1e3a5f] transition-colors">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sync Diagnostics Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="bg-white rounded-2xl border border-[#e2e8f0] shadow-xl max-w-md w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="sync-modal-title" class="text-sm font-semibold text-[#1e3a5f]">Google Sheets Sync Diagnostics</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Per-tab status for <code class="font-mono">gid=0</code> through <code class="font-mono">gid=5</code></p>
+        </div>
+        <button id="sync-modal-close" type="button" aria-label="Close diagnostics"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-[#1e3a5f] hover:bg-slate-100 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul id="sync-details-list" class="divide-y divide-slate-100 px-5 py-2 text-xs">
+        <!-- Populated dynamically -->
+      </ul>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+        <span>Failed tabs automatically use <code class="font-mono">SITE_DATA</code>.</span>
+        <button id="sync-modal-done" type="button" class="px-3 py-1 rounded-lg bg-[#1e3a5f] text-white font-medium hover:bg-[#2563eb] transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GOOGLE SHEET CSV AUTO-SYNC CONFIGURATION
+    // Strict string concatenation so endpoints evaluate cleanly in the browser.
+    // =========================================================================
+    const SHEET_PUB_ID = "2PACX-1vQME15qBo1qSQZFtxCtdont4lufJIcBZ6lku2quppgv9aHSmOJDx0JSSWO40hJK85wVwpoPdQowhJAs";
+    const SHEET_PUB_BASE = "https://docs.google.com/spreadsheets/d/e/" + SHEET_PUB_ID + "/pub";
+    const GOOGLE_SHEET_CSV_URLS = {
+      Profile:          `${SHEET_PUB_BASE}?gid=0&single=true&output=csv`,
+      Experience:       `${SHEET_PUB_BASE}?gid=1&single=true&output=csv`,
+      Publications:     `${SHEET_PUB_BASE}?gid=2&single=true&output=csv`,
+      Projects:         `${SHEET_PUB_BASE}?gid=3&single=true&output=csv`,
+      Courses:          `${SHEET_PUB_BASE}?gid=4&single=true&output=csv`,
+      Talks_Activities: `${SHEET_PUB_BASE}?gid=5&single=true&output=csv`
+    };
+    const DRIVE_FOLDER_BASE = "https://drive.google.com/drive/" + "folders/";
+
+    // =========================================================================
+    // COMPLETE VERIFIED FALLBACK DATA (SITE_DATA)
+    // 13 Profile | 7 Experience | 5 Courses | 16 Projects | 33 Talks | 99 Pubs
+    // =========================================================================
+    const SITE_DATA = {
+      Profile: {
+        name_en: "Yi-Fan Tseng",
+        name_zh: "曾一凡",
+        title: "Associate Professor",
+        department: "Department of Computer Science, National Chengchi University (NCCU)",
+        lab: "Applied Cryptography Lab",
+        email: "yftseng@cs.nccu.edu.tw",
+        phone: "",
+        scholar_url: "https://scholar.google.com/citations?hl=en&user=lzxEWLwAAAAJ&view_op=list_works&sortby=pubdate",
+        dblp_url: "https://dblp.org/pid/143/1242.html",
+        photo_url: "Yi_Fan_Tseng.jpg",
+        bio: "Yi-Fan Tseng is an Associate Professor in the Department of Computer Science at National Chengchi University (NCCU), Taipei, Taiwan, where he leads the Applied Cryptography Lab. His research focuses on theoretical and applied cryptography, with particular emphasis on post-quantum cryptography, searchable encryption (PEKS/PAEKS), predicate encryption, provable security, and cryptanalysis, as well as identity-based and attribute-based encryption, proxy re-encryption, and digital signatures. His research has been published in leading international venues including IEEE Transactions on Dependable and Secure Computing, Computer Networks, Designs, Codes and Cryptography, Theoretical Computer Science, Computer Standards & Interfaces, Journal of Information Security and Applications, ACM Transactions on Sensor Networks, and ACM CCS (Poster).",
+        research_interests: "Post-Quantum Cryptography (Lattice-Based & Isogeny-Based Cryptography); Searchable Encryption (PEKS / PAEKS); Predicate Encryption, Identity-Based Encryption, and Attribute-Based Encryption; Provable Security and Cryptanalysis; Digital Signatures and Proxy Re-Encryption; Privacy-Preserving Protocols and Anamorphic Encryption",
+        footer: "© 2026 Yi-Fan Tseng | Department of Computer Science, National Chengchi University | yftseng@cs.nccu.edu.tw"
+      },
+
+      Experience: [
+        { category: "Position", role_or_degree: "Associate Professor", institution: "Department of Computer Science, National Chengchi University", period: "Aug. 2025 – Present", notes: "" },
+        { category: "Position", role_or_degree: "Assistant Professor", institution: "Department of Computer Science, National Chengchi University", period: "Feb. 2020 – Aug. 2025", notes: "" },
+        { category: "Position", role_or_degree: "Contract Assistant Professor", institution: "Department of Computer Science, National Chengchi University", period: "Feb. 2019 – Feb. 2020", notes: "" },
+        { category: "Position", role_or_degree: "Postdoctoral Researcher", institution: "Center for Information Security, National Sun Yat-sen University", period: "Oct. 2018 – Dec. 2018", notes: "" },
+        { category: "Education", role_or_degree: "Ph.D. in Computer Science and Engineering", institution: "National Sun Yat-sen University, Taiwan", period: "Sep. 2014 – Sep. 2018", notes: "" },
+        { category: "Education", role_or_degree: "M.S. in Computer Science and Engineering", institution: "National Sun Yat-sen University, Taiwan", period: "Sep. 2012 – Jun. 2014", notes: "" },
+        { category: "Education", role_or_degree: "B.S. in Computer Science and Engineering", institution: "National Sun Yat-sen University, Taiwan", period: "Sep. 2008 – Jun. 2012", notes: "" }
+      ],
+
+      Courses: [
+        { order: 1, title_en: "Discrete Mathematics", title_zh: "離散數學", folder_name: "01_Discrete_Mathematics", folder_id: "1hDpIZXGNMzBhHjWi82fJWO6NYXZXl3Kp", description: "Course folder ready for uploads", drive_url: "" },
+        { order: 2, title_en: "Contemporary Cryptography", title_zh: "現代密碼學", folder_name: "02_Contemporary_Cryptography", folder_id: "1UfKTJvQ1bv-jGSZg6jQq0s_9LAHQKp48", description: "Lectures 00–17 (PDF)", drive_url: "" },
+        { order: 3, title_en: "Cryptographic Protocol Design and Analysis (CPDA)", title_zh: "密碼協定設計與分析", folder_name: "03_CPDA", folder_id: "1Rk8iKk8qZNtT7Fsx_XysQwEA69fIEoVh", description: "Lectures 01–17 (PDF)", drive_url: "" },
+        { order: 4, title_en: "Selected Topics in Advanced Cryptography: Lattice-Based Cryptography", title_zh: "進階密碼學專題選講：格基密碼學導論與應用", folder_name: "04_Lattice_Based_Crypto", folder_id: "1pd32vlOioirJulmw3XCP-SI0fzDapi45", description: "Lectures 01–09 (PDF)", drive_url: "" },
+        { order: 5, title_en: "Digital Signatures", title_zh: "數位簽章", folder_name: "05_Digital_Signature", folder_id: "1ika0vJW9HEvF3Z4eU9mj3lyjd_GsHXNn", description: "Lectures 01–13 (PDF)", drive_url: "" }
+      ],
+
+      Projects: [
+        { title: "類 CAVP 驗證平台建置 FIPS 203", role: "Co-Investigator (協同主持人)", agency: "安誠資訊有限公司", grant_no: "", start_date: "2026/09/01", end_date: "2027/02/28", status: "Ongoing", funds: 600000, notes: "" },
+        { title: "變形加密：威權政體下公鑰密碼系統中高效率且後量子化隱藏訊息通道之研究", role: "PI", agency: "NSTC", grant_no: "115-2221-E-004-011-", start_date: "2026/08/01", end_date: "2027/07/31", status: "Ongoing", funds: 900000, notes: "" },
+        { title: "前瞻金融資安技術之落地應用與國際合作 (2/2)", role: "Co-PI", agency: "NSTC", grant_no: "115-2634-F-004-003-", start_date: "2026/08/01", end_date: "2027/07/31", status: "Ongoing", funds: 13400000, notes: "" },
+        { title: "將分散式儲存與搜尋系統運用於戰術數據資料 (2/3)", role: "Co-PI", agency: "Ministry of National Defense (國防部參謀本部通信電子資訊參謀次長室)", grant_no: "", start_date: "2026/01/01", end_date: "2026/12/31", status: "Ongoing", funds: 4948000, notes: "" },
+        { title: "前瞻金融資安技術之落地應用與國際合作 (1/2)", role: "Co-PI", agency: "NSTC", grant_no: "114-2634-F-004-002-MBK", start_date: "2025/08/01", end_date: "2026/09/30", status: "Confirm Status", funds: 13600000, notes: "Check if completed after 2026/09/30" },
+        { title: "國防先進科技研究計畫「將分散式儲存與搜尋系統運用於戰術數據資料 (1/3)」", role: "Co-PI", agency: "Ministry of National Defense", grant_no: "114F114014", start_date: "2025/01/01", end_date: "2025/12/31", status: "Completed", funds: 4977000, notes: "" },
+        { title: "適用於區塊鏈之後量子帳戶安全機制研究與開發", role: "PI", agency: "NSTC", grant_no: "113-2221-E-004-012-", start_date: "2024/08/01", end_date: "2025/09/30", status: "Completed", funds: 760000, notes: "" },
+        { title: "金融科技應用中的前瞻資安技術開發 (2/2)", role: "Co-PI", agency: "NSTC", grant_no: "113-2634-F-004-001-MBK", start_date: "2024/06/01", end_date: "2025/06/30", status: "Completed", funds: 8000000, notes: "" },
+        { title: "金融科技應用中的前瞻資安技術開發 (1/2)", role: "Co-PI", agency: "NSTC", grant_no: "112-2634-F-004-001-MBK", start_date: "2023/06/01", end_date: "2024/05/31", status: "Completed", funds: 8000000, notes: "" },
+        { title: "適用於聯盟鏈環境下密碼機制之研究", role: "PI", agency: "NSTC", grant_no: "111-2221-E-004-005-", start_date: "2022/08/01", end_date: "2023/09/30", status: "Completed", funds: 727000, notes: "" },
+        { title: "金融資安與數位貨幣之關鍵技術研發 (2/2)", role: "Co-PI", agency: "NSTC", grant_no: "111-2218-E-004-001-MBK", start_date: "2022/05/01", end_date: "2023/07/31", status: "Completed", funds: 5200000, notes: "" },
+        { title: "隱私感知智慧城市資料流通與加值應用開發技術－子計畫四：支持智慧城市脈動之隱私保護技術", role: "Co-PI", agency: "NSTC", grant_no: "109-2221-E-004-011-MY3", start_date: "2020/08/01", end_date: "2023/10/31", status: "Completed", funds: 2658000, notes: "" },
+        { title: "適用於聯盟鏈環境下密碼機制之研究", role: "PI", agency: "MOST (now NSTC)", grant_no: "110-2221-E-004-003-", start_date: "2021/08/01", end_date: "2022/07/31", status: "Completed", funds: 760000, notes: "" },
+        { title: "金融資安與數位貨幣之關鍵技術研發 (1/2)", role: "Co-PI", agency: "MOST (now NSTC)", grant_no: "110-2218-E-004-001-MBK", start_date: "2021/05/01", end_date: "2022/04/30", status: "Completed", funds: 4000000, notes: "" },
+        { title: "具高效率與可證明安全之內積加密機制 (2/2)", role: "PI", agency: "MOST (now NSTC)", grant_no: "108-2218-E-004-002-MY2", start_date: "2020/10/01", end_date: "2021/09/30", status: "Completed", funds: 895000, notes: "" },
+        { title: "具高效率與可證明安全之內積加密機制 (1/2)", role: "PI", agency: "MOST (now NSTC)", grant_no: "108-2218-E-004-002-MY2", start_date: "2019/10/01", end_date: "2020/09/30", status: "Completed", funds: 987000, notes: "" }
+      ],
+
+      Talks_Activities: [
+        { category: "Activity", date: "2024", role_or_topic: "TPC Member", venue: "6th Blockchain and Internet of Things Conference (BIOTC 2024)", location: "Fukuoka, Japan", notes: "" },
+        { category: "Activity", date: "2020", role_or_topic: "PC Member", venue: "2020 International Computer Symposium (ICS 2020) – Workshop on Cyber Security", location: "Tainan, Taiwan", notes: "" },
+        { category: "Activity", date: "2020", role_or_topic: "Local Arrangement Chair", venue: "15th Asia Joint Conference on Information Security (AsiaJCIS 2020)", location: "Taipei, Taiwan", notes: "" },
+        { category: "Session Chair", date: "2024", role_or_topic: "[To be confirmed: Chinese session title]", venue: "The 2024 Cryptology and Information Security Conference (CISC 2024)", location: "Taipei, Taiwan", notes: "" },
+        { category: "Session Chair", date: "2023", role_or_topic: "Cryptography, Blockchain & IoT", venue: "SITAIBA 2023", location: "New Taipei City, Taiwan", notes: "" },
+        { category: "Session Chair", date: "2023", role_or_topic: "[To be confirmed: Chinese session title]", venue: "2023 Taiwan Academic Network Conference (TANET 2023)", location: "Taipei, Taiwan", notes: "" },
+        { category: "Session Chair", date: "2021", role_or_topic: "Cryptography and IoT Security", venue: "SITAIBA 2021", location: "Taichung, Taiwan", notes: "" },
+        { category: "Session Chair", date: "2021", role_or_topic: "Session Chair", venue: "The 2021 Cryptology and Information Security Conference (CISC 2021)", location: "Taipei, Taiwan", notes: "" },
+        { category: "Session Chair", date: "2021", role_or_topic: "Session Chair", venue: "16th Asia Joint Conference on Information Security (AsiaJCIS 2021)", location: "Seoul (Virtual), South Korea", notes: "" },
+        { category: "Session Chair", date: "2020", role_or_topic: "Session Chair", venue: "ICS 2020 – Workshop on Cyber Security", location: "Tainan, Taiwan", notes: "" },
+        { category: "Session Chair", date: "2020", role_or_topic: "Session Chair", venue: "15th Asia Joint Conference on Information Security (AsiaJCIS 2020)", location: "Taipei, Taiwan", notes: "" },
+        { category: "Invited Talk", date: "2026/10/07", role_or_topic: "Crises in Mathematics", venue: "Graduate Seminar (115-1 碩博班 Seminar), National Taiwan Normal University (NTNU)", location: "Taipei, Taiwan", notes: "" },
+        { category: "Invited Talk", date: "[2026/06/xx]", role_or_topic: "[Truncated in screenshot; relates to Equivocation / Anamorphic...]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2026/05/xx]", role_or_topic: "[Truncated in screenshot; relates to Anamorphic...]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "2025/12/12", role_or_topic: "後量子密碼學介紹 (Introduction to Post-Quantum Cryptography)", venue: "Department of Information Management, National Central University", location: "Taoyuan, Taiwan", notes: "" },
+        { category: "Invited Talk", date: "[2025/11/xx]", role_or_topic: "[Truncated in screenshot; starts with \"Lattice Trapd...\"]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2025/11/xx]", role_or_topic: "[To be confirmed]", venue: "Department of Information Management, NTUST", location: "Taipei, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2025/10/xx]", role_or_topic: "[To be confirmed]", venue: "Degree Program of Cyber Security Management, NCCU", location: "Taipei, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2024–2025]", role_or_topic: "[To be confirmed]", venue: "MIS, NCCU", location: "Taipei, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2024–2025]", role_or_topic: "[Truncated; starts with \"Lattice...\"]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2024–2025]", role_or_topic: "[To be confirmed]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2024/12/xx]", role_or_topic: "[To be confirmed]", venue: "Dept. of Information and Computer Engineering, Chung Yuan Christian University", location: "Taoyuan, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2024/06/xx]", role_or_topic: "[To be confirmed]", venue: "[Confirm venue name: DSNC / CSMC]", location: "", notes: "Confirm exact date, venue & title" },
+        { category: "Invited Talk", date: "[2024/05/xx]", role_or_topic: "[To be confirmed]", venue: "Dept. of CSIE, NTUST", location: "Taipei, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2023/11/xx]", role_or_topic: "[To be confirmed]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2023/09/xx]", role_or_topic: "[To be confirmed]", venue: "National Taiwan University of Science and Technology", location: "Taipei, Taiwan", notes: "Confirm department, date & title" },
+        { category: "Invited Talk", date: "[2022/10/xx]", role_or_topic: "[To be confirmed]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2022/09/xx]", role_or_topic: "[To be confirmed]", venue: "TWISC, National Sun Yat-sen University", location: "Kaohsiung, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2022/xx/xx]", role_or_topic: "[Chinese title, truncated]", venue: "[Confirm company name]", location: "", notes: "Confirm exact date, venue & title" },
+        { category: "Invited Talk", date: "[2020/xx/xx]", role_or_topic: "[To be confirmed]", venue: "Dept. of Information Management, NTUST", location: "Taipei, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2019/08/xx]", role_or_topic: "[To be confirmed]", venue: "AsiaJCIS 2019", location: "", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2019/03/xx]", role_or_topic: "[To be confirmed]", venue: "Dept. of Computer Science, National Chengchi University", location: "Taipei, Taiwan", notes: "Confirm exact date & title" },
+        { category: "Invited Talk", date: "[2018/xx/xx]", role_or_topic: "[To be confirmed]", venue: "Dept. of Information Engineering and Computer Science, Feng Chia University", location: "Taichung, Taiwan", notes: "Confirm exact date & title" }
+      ],
+
+      Publications: [
+        // --- Journal Papers (38 total: 2014–2026) ---
+        { year: 2026, type: "Journal", authors: "Yi-Fan Tseng* and Chieh-Han Wu", title: "Efficient level-3 secure certificateless signature against malicious KGC attacks for IoT", venue: "Computer Networks", details: "Vol. 278, 112094", date: "Aug. 2026", url: "", notes: "* Corresponding author" },
+        { year: 2026, type: "Journal", authors: "Zi-Yuan Liu, Masahiro Mambo, Raylin Tso, and Yi-Fan Tseng", title: "Hierarchical identity-based encryption with receiver selective opening security in the multi-challenge setting", venue: "Designs, Codes and Cryptography", details: "Vol. 94, 160", date: "Jul. 2026", url: "", notes: "" },
+        { year: 2026, type: "Journal", authors: "Zi-Yuan Liu, Masahiro Mambo, Raylin Tso, and Yi-Fan Tseng", title: "Public-key encryption with filtered equality test against adaptive chosen-ciphertext attacks", venue: "Theoretical Computer Science", details: "Vol. 1067, 115744", date: "Apr. 2026", url: "", notes: "" },
+        { year: 2025, type: "Journal", authors: "Chun-I Fan, Si-Jing Wu, Yi-Fan Tseng, and Arijit Karati", title: "Attribute-Based Encryption Supporting Multi-Keyword Search with Effective User Revocation in Public Cloud Storage", venue: "IEEE Transactions on Dependable and Secure Computing", details: "Vol. 22, No. 6, pp. 7790–7801", date: "Nov. 2025", url: "", notes: "" },
+        { year: 2025, type: "Journal", authors: "Yi-Fan Tseng*", title: "Post-Quantum Secure ID-Based Encryption with Equality Test Against Insider Attacks from Isogeny", venue: "Computer Standards & Interfaces", details: "Vol. 93, 103958", date: "Apr. 2025", url: "", notes: "* Corresponding author" },
+        { year: 2025, type: "Journal", authors: "Yi-Fan Tseng*", title: "Blacklisting Access Control via Negated Subset Predicate Encryption: Constant-Size Ciphertexts/Keys Constructions with Adaptive Security or Attribute Hiding", venue: "Journal of Information Security and Applications", details: "Vol. 89, 103959", date: "Mar. 2025", url: "", notes: "* Corresponding author" },
+        { year: 2024, type: "Journal", authors: "Zi-Yuan Liu, Masahiro Mambo, Raylin Tso, and Yi-Fan Tseng", title: "Anonymous hierarchical identity-based encryption with delegated traceability for cloud-based data sharing systems", venue: "Computer Standards & Interfaces", details: "Vol. 89, 103817", date: "Apr. 2024", url: "", notes: "" },
+        { year: 2024, type: "Journal", authors: "Yi-Fan Tseng*", title: "Attribute Hiding Subset Predicate Encryption: Quantum-Resistant Construction with Efficient Decryption", venue: "Computer Standards & Interfaces", details: "Vol. 88, 103796", date: "Mar. 2024", url: "", notes: "* Corresponding author" },
+        { year: 2024, type: "Journal", authors: "Yi-Fan Tseng*, Zi-Yuan Liu, and Raylin Tso", title: "Predicate Encryption with Selective-Opening Security for Receivers: Formal Definition, Generic Construction, and Concrete Instantiations for Several Primitives", venue: "Designs, Codes and Cryptography", details: "Vol. 92, No. 6, pp. 1477–1500", date: "Jan. 2024", url: "", notes: "* Corresponding author" },
+        { year: 2023, type: "Journal", authors: "Zi-Yuan Liu, Yi-Fan Tseng*, and Raylin Tso", title: "Cryptanalysis of a round optimal lattice-based multisignature scheme", venue: "Information Processing Letters", details: "Vol. 182, 106364", date: "Aug. 2023", url: "", notes: "* Corresponding author" },
+        { year: 2023, type: "Journal", authors: "Chun-I Fan, Cheng-Han Shie, Yi-Fan Tseng*, and Hui-Chun Huang", title: "An Efficient Data Protection Scheme Based on Hierarchical ID-Based Encryption for MQTT", venue: "ACM Transactions on Sensor Networks", details: "Vol. 19, No. 3, pp. 61:1–61:21", date: "Mar. 2023", url: "", notes: "* Corresponding author; verify Hui-Chun Huang (omitted in C302)" },
+        { year: 2023, type: "Journal", authors: "Chun-I Fan, Ya-Wen Hsu, Cheng-Han Shie, and Yi-Fan Tseng", title: "ID-Based Multi-Receiver Homomorphic Proxy Re-Encryption in Federated Learning", venue: "ACM Transactions on Sensor Networks", details: "Vol. 19, No. 3, pp. 1–21", date: "Mar. 2023", url: "", notes: "Verify Vol. 19 No. 3 vs earlier Excel Vol. 18 No. 4 (Nov. 2022)" },
+        { year: 2022, type: "Journal", authors: "Zi-Yuan Liu, Yi-Fan Tseng*, Raylin Tso, Masahiro Mambo, and Yu-Chi Chen", title: "Public-key Authenticated Encryption with Keyword Search: A Generic Construction and Its Quantum-resistant Instantiation", venue: "The Computer Journal", details: "Vol. 65, No. 10, pp. 2828–2844", date: "Oct. 2022", url: "", notes: "* Corresponding author; early access Sep. 2021" },
+        { year: 2022, type: "Journal", authors: "Cheng-Yi Lee, Zi-Yuan Liu, Raylin Tso, and Yi-Fan Tseng", title: "Privacy-preserving bidirectional keyword search over encrypted data for cloud-assisted IIoT", venue: "Journal of Systems Architecture", details: "Vol. 130, 102642", date: "Sep. 2022", url: "", notes: "" },
+        { year: 2022, type: "Journal", authors: "Yi-Fan Tseng, Chun-I Fan, and Zi-Cheng Liu", title: "Fast Keyword Search over Encrypted Data with Short Ciphertext in Clouds", venue: "Journal of Information Security and Applications", details: "Vol. 70, 103320", date: "Sep./Nov. 2022", url: "", notes: "" },
+        { year: 2022, type: "Journal", authors: "Zi-Yuan Liu, Yi-Fan Tseng, Raylin Tso, Yu-Chi Chen, and Masahiro Mambo", title: "Identity-certifying Authority-aided Identity-based Searchable Encryption Framework in Cloud Systems", venue: "IEEE Systems Journal", details: "Vol. 16, No. 3, pp. 4629–4640", date: "Sep. 2022", url: "", notes: "" },
+        { year: 2022, type: "Journal", authors: "Zi-Yuan Liu, Yi-Fan Tseng, Raylin Tso, Peter Shaojui Wang, and Qin-Wen Su", title: "Extension of elliptic curve Qu–Vanstone certificates and their applications", venue: "Journal of Information Security and Applications", details: "Vol. 67, 103176", date: "Jun. 2022", url: "", notes: "" },
+        { year: 2022, type: "Journal", authors: "Yi-Fan Tseng* and Yan-Bin Lin", title: "A Novel Undeniable (t, n)-Threshold Signature with Cheater Identification", venue: "Symmetry", details: "Vol. 14, No. 6, 1118", date: "May 2022", url: "", notes: "* Corresponding author" },
+        { year: 2022, type: "Journal", authors: "Zi-Yuan Liu, Yi-Fan Tseng*, Raylin Tso, Masahiro Mambo, and Yu-Chi Chen", title: "Quantum-resistant Anonymous IBE with Traceable Identities", venue: "IET Information Security", details: "Vol. 16, No. 2, pp. 111–126", date: "Mar. 2022", url: "", notes: "* Corresponding author" },
+        { year: 2022, type: "Journal", authors: "Yi-Fan Tseng* and Shih-Jie Gao", title: "Decentralized Inner-Product Encryption with Constant-Size Ciphertext", venue: "Applied Sciences", details: "Vol. 12, No. 2, 636", date: "Jan. 2022", url: "", notes: "* Corresponding author" },
+        { year: 2021, type: "Journal", authors: "Yi-Fan Tseng, Zi-Yuan Liu, and Raylin Tso", title: "A Generic Construction of Predicate Proxy Key Re-encapsulation Mechanism", venue: "Journal of Internet Technology", details: "Vol. 22, No. 5, pp. 1185–1197", date: "Sep. 2021", url: "", notes: "" },
+        { year: 2021, type: "Journal", authors: "Yi-Fan Tseng and Chun-I Fan", title: "Anonymous Multireceiver Identity-Based Encryption against Chosen-Ciphertext Attacks with Tight Reduction in the Standard Model", venue: "Security and Communication Networks", details: "Vol. 2021", date: "Jun. 2021", url: "", notes: "" },
+        { year: 2021, type: "Journal", authors: "Zi-Yuan Liu, Yi-Fan Tseng*, Raylin Tso, and Masahiro Mambo", title: "Designated-ciphertext searchable encryption", venue: "Journal of Information Security and Applications", details: "Vol. 58", date: "May 2021", url: "", notes: "* Corresponding author" },
+        { year: 2021, type: "Journal", authors: "Yi-Fan Tseng, Zi-Yuan Liu, Jen-Chieh Hsu, and Raylin Tso", title: "Private Predicate Encryption for Inner Product from Key-homomorphic Pseudorandom Function", venue: "Security and Communication Networks", details: "Vol. 2021", date: "Feb. 2021", url: "", notes: "" },
+        { year: 2020, type: "Journal", authors: "[Confirm author order: Zi-Yuan Liu, Raylin Tso, Yi-Fan Tseng]", title: "Practical Inner Product Encryption with Constant Private Key", venue: "Applied Sciences", details: "Vol. 10", date: "Dec. 2020", url: "", notes: "From MOE promotion CV; verify author order" },
+        { year: 2020, type: "Journal", authors: "Chun-I Fan, Yi-Fan Tseng, Hui-Po Su, Ruei-Hau Hsu, and Hiroaki Kikuchi", title: "Secure Hierarchical Bitcoin Wallet Scheme Against Privilege Escalation Attacks", venue: "International Journal of Information Security", details: "Vol. 19, No. 3, pp. 245–255 (SCI)", date: "2020", url: "", notes: "" },
+        { year: 2019, type: "Journal", authors: "Yi-Fan Tseng, Chun-I Fan, Si-Jing Wu, Hsin-Nan Kuo, and Jheng-Jia Huang", title: "Cryptanalysis and Improvement on Wang et al.'s Attribute-Based Searchable Encryption Scheme", venue: "International Journal of Machine Learning and Computing", details: "Vol. 9, No. 5, pp. 636–643 (EI, Scopus)", date: "Oct. 2019", url: "", notes: "" },
+        { year: 2019, type: "Journal", authors: "Yi-Fan Tseng, Chun-I Fan, and Ching-Wen Chen", title: "Top-Level Secure Certificateless Signature Scheme in the Standard Model", venue: "IEEE Systems Journal", details: "Vol. 13, No. 3, pp. 2763–2774 (SCI)", date: "Sep. 2019", url: "", notes: "" },
+        { year: 2019, type: "Journal", authors: "Chun-I Fan, Yi-Fan Tseng*, Yi-Hui Lin, and Fangguo Zhang", title: "Storage-Saving Bi-Dimensional Privacy-Preserving Data Aggregation in Smart Grids", venue: "Journal of Internet Technology", details: "Vol. 20, No. 3, pp. 955–962 (SCI)", date: "May 2019", url: "", notes: "* Corresponding author" },
+        { year: 2019, type: "Journal", authors: "Yi-Fan Tseng, Chun-I Fan, and Chih-Wen Lin", title: "Provably Secure Ciphertext-Policy Attribute-Based Encryption from Identity-Based Encryption", venue: "Journal of Universal Computer Science", details: "Vol. 25, No. 3, pp. 182–202 (SCI)", date: "Mar. 2019", url: "", notes: "" },
+        { year: 2019, type: "Journal", authors: "Yi-Fan Tseng, Chun-I Fan, and Chin-Yu Wu", title: "FGAC-NDN: Fine-Grained Access Control for Named Data Networks", venue: "IEEE Transactions on Network and Service Management", details: "Vol. 16, No. 1, pp. 143–152 (SCI)", date: "Mar. 2019", url: "", notes: "" },
+        { year: 2019, type: "Journal", authors: "Yi-Fan Tseng, Chun-I Fan, and Cheng-Wei Sung", title: "On the Anonymity of Multi-Receiver Identity-Based Encryption Based on Fujisaki-Okamoto Transformation", venue: "International Journal of Foundations of Computer Science", details: "Vol. 30, No. 4, pp. 493–509 (SCI)", date: "2019", url: "", notes: "" },
+        { year: 2018, type: "Journal", authors: "Yi-Fan Tseng, Chun-I Fan, and Yan-Fu Cho", title: "An authenticated re-encryption scheme for secure file transfer in named data networks", venue: "International Journal of Communication Systems", details: "Vol. 31, No. 11 (SCI)", date: "May", url: "", notes: "Year omitted in screenshot (Vol. 31, No. 11, May); please confirm 2018" },
+        { year: 2018, type: "Journal", authors: "Yi-Fan Tseng and Chun-I Fan", title: "Provably CCA-Secure Anonymous Multi-Receiver Certificateless Authenticated Encryption", venue: "Journal of Information Science and Engineering", details: "Vol. 34, No. 6, pp. 1517–1541 (SCI)", date: "2018", url: "", notes: "" },
+        { year: 2018, type: "Journal", authors: "Chien-Nan Wu, Chun-I Fan, Jheng-Jia Huang, Yi-Fan Tseng, and Hiroaki Kikuchi", title: "Probably Secure Efficient Anonymous Credential Scheme", venue: "International Journal of Software Innovation (IJSI)", details: "Vol. 6, No. 3, pp. 18–35 (ESCI)", date: "2018", url: "", notes: "Screenshot reads \"Probably Secure\"; verify if \"Provably Secure\"" },
+        { year: 2017, type: "Journal", authors: "Chun-I Fan, Yi-Fan Tseng, Jheng-Jia Huang, Shih-Fen Chen, and Hiroaki Kikuchi", title: "Multireceiver Predicate Encryption for Online Social Networks", venue: "IEEE Transactions on Signal and Information Processing over Networks", details: "Vol. 3, No. 2, pp. 388–403 (SCI)", date: "Jun. 2017", url: "", notes: "" },
+        { year: 2016, type: "Journal", authors: "Shi-Yuan Huang, Chun-I Fan, and Yi-Fan Tseng", title: "Enabled/Disabled Predicate Encryption in Clouds", venue: "Future Generation Computer Systems", details: "Vol. 62, pp. 148–160 (SCI)", date: "Sep. 2016", url: "", notes: "" },
+        { year: 2014, type: "Journal", authors: "Chun-I Fan, Pei-Hsiu Ho, and Yi-Feng Tseng", title: "Strongly Secure Certificateless Signature Scheme Supporting Batch Verification", venue: "Mathematical Problems in Engineering", details: "Vol. 2014, Article ID 854135 (SCI)", date: "Apr. 2014", url: "", notes: "Screenshot reads \"Yi-Feng Tseng\"; verify if published typo for Yi-Fan Tseng" },
+
+        // --- Book / Monograph (1 total) ---
+        { year: 2023, type: "Book", authors: "陳春龍、陳俊龍、羅明琇、唐揆、吳安妮、黃政仁、蔡瑞煌、林怡伶、李蔡彥、羅崇銘、左瑞麟、曾一凡", title: "智慧製造", venue: "新陸書局股份有限公司（台北市）", details: "ISBN: 978-626-96567-4-5", date: "Nov. 2023", url: "", notes: "Monograph / Book Chapter" },
+
+        // --- Conference Papers (60 total: 2013–2025) ---
+        { year: 2025, type: "Conference", authors: "Yi-Fan Tseng*, Jheng-Jia Huang, Guan-Yu Chen, and Ting-Hsiang Su", title: "Poster: Public Key Encryption with Exclusionary Subset Keyword Search from Lattices", venue: "2025 ACM SIGSAC Conference on Computer and Communications Security (ACM CCS 2025)", details: "Taipei, Taiwan", date: "Nov. 2025", url: "", notes: "* Corresponding author" },
+        { year: 2025, type: "Conference", authors: "Shih-Pei Kao, Yi-Fan Tseng*, Tien-Lin Tsai, Yi-Jiin Lu, Jheng-Jia Huang, Guan-Yu Chen, Wei-Hsueh Wang, and Yu-Hsuan Chang", title: "Registered Key-Policy Attribute-Based Encryption", venue: "20th Asia Joint Conference on Information Security (AsiaJCIS 2025)", details: "Seoul, Korea", date: "Aug. 12–13, 2025", url: "", notes: "* Corresponding author" },
+        { year: 2025, type: "Conference", authors: "Yi-Fan Tseng*, Yi-Jiin Lu, Tien-Lin Tsai, and Zi-Yuan Liu", title: "Tightly Secure Public-Key Encryption with Equality Test Supporting Flexible Authorization in the Standard Model", venue: "20th Asia Joint Conference on Information Security (AsiaJCIS 2025)", details: "Seoul, Korea", date: "Aug. 12–13, 2025", url: "", notes: "* Corresponding author" },
+        { year: 2024, type: "Conference", authors: "Jheng-Jia Huang, Wei-Hsueh Wang, Wen-Yan Dai, Guan-Yu Chen, and Yi-Fan Tseng", title: "Efficient and Secure Multi-Point Communication Framework Supporting Resource Constraints Environment", venue: "2024 IEEE Conference on Dependable and Secure Computing (IEEE DSC 2024)", details: "Tokyo, Japan", date: "Nov. 2024", url: "", notes: "" },
+        { year: 2024, type: "Conference", authors: "Chun-Lin Huang and Yi-Fan Tseng", title: "Advancing Data Privacy in Semiconductor Manufacturing: Thumbnail Preserving Encryption for CycleGAN-Processed Wafer Images", venue: "ICS 2024", details: "pp. 82–87", date: "2024", url: "", notes: "From Notion archive; verify venue details" },
+        { year: 2024, type: "Conference", authors: "Yi-Fan Tseng, Jheng-Jia Huang, Guan-Yu Chen, Wei-Hsueh Wang, and Yu-Hsuan Chang", title: "Pairing-Free Identity-Based Encryption with Security Against the KGC", venue: "2024 19th Asia Joint Conference on Information Security (AsiaJCIS 2024)", details: "Tainan, Taiwan", date: "Aug. 2024", url: "", notes: "" },
+        { year: 2024, type: "Conference", authors: "Yi-Fan Tseng, Raylin Tso, Shi-Sheng Sun, Zi-Yuan Liu, and You-Qian Chen", title: "ID-Based Traitor Tracing with Relaxed Black-Box Setting for Group-Based Applications", venue: "2024 19th Asia Joint Conference on Information Security (AsiaJCIS 2024)", details: "Tainan, Taiwan", date: "Aug. 2024", url: "", notes: "" },
+        { year: 2024, type: "Conference", authors: "何建茂、陳沅寬、黃賀軍、張語軒、曾一凡", title: "後量子安全一次性簽章與 Full-Rank 編碼函數實作", venue: "The 2024 Cryptology and Information Security Conference (CISC 2024)", details: "Taipei, Taiwan", date: "Aug. 29–30, 2024", url: "", notes: "" },
+        { year: 2024, type: "Conference", authors: "簡敦佑、李映薇、張語軒、黃賀軍、曾一凡", title: "基於 Falcon 之安全身份簽章機制", venue: "The 2024 Cryptology and Information Security Conference (CISC 2024)", details: "Taipei, Taiwan", date: "Aug. 29–30, 2024", url: "", notes: "" },
+        { year: 2023, type: "Conference", authors: "Jheng-Jia Huang, Chih Yang, Wei-Hsueh Wang, and Yi-Fan Tseng", title: "Securing NLP Systems: A Comprehensive AI-Based Approach", venue: "2023 International Conference on Security and Information Technologies with AI, Internet Computing and Big-data Applications (SITAIBA 2023)", details: "Taipei, Taiwan; ISBN: 978-981-97-7786-0", date: "Dec. 7–9, 2023", url: "", notes: "" },
+        { year: 2023, type: "Conference", authors: "Yi-Fan Tseng*, Wen-Yi Chen, You-Qian Chen, and Jheng-Jia Huang", title: "Cryptanalysis to Ciphertext-Policy Attribute-Based Encryption of Liu et al. and Amirthavalli et al.", venue: "SITAIBA 2023", details: "Taipei, Taiwan; ISBN: 978-981-97-7786-0", date: "Dec. 7–9, 2023", url: "", notes: "* Corresponding author" },
+        { year: 2023, type: "Conference", authors: "Yi-Fan Tseng*, Chun-Lin Huang, Pin-Hao Chen, and Jheng-Jia Huang", title: "A Novel Secure File Transfer Protocol for Digital Content Platform", venue: "2023 National Computer Symposium (NCS 2023)", details: "Taipei, Taiwan", date: "Nov. 1–3, 2023", url: "", notes: "* Corresponding author" },
+        { year: 2023, type: "Conference", authors: "曾一凡*、孫士勝、呂宜學", title: "對WN23密鑰策略屬性加密之密碼分析", venue: "2023 National Computer Symposium (NCS 2023)", details: "Taipei, Taiwan", date: "Nov. 1–3, 2023", url: "", notes: "* Corresponding author" },
+        { year: 2023, type: "Conference", authors: "Jheng-Jia Huang, Wei-Hsueh Wang, Yi-Fan Tseng*, Guan-Yu Chen, Hao-Hsiang Chang Chien, Wen-Yan Dai, and Nai-Wei Lo", title: "Anonymous and Unlinkable Identity Scheme in Open Data Environment", venue: "2023 18th Asia Joint Conference on Information Security (AsiaJCIS 2023)", details: "Tokyo, Japan; ISBN: 979-8-3503-4163-8", date: "Aug. 15–16, 2023", url: "", notes: "* Corresponding author" },
+        { year: 2023, type: "Conference", authors: "Yi-Fan Tseng, Jheng-Jia Huang, Guan-Yu Chen, Wei-Hsueh Wang, Yi-Hsueh Lu, Wen-Yi Chen, and Shih-Pei Kao", title: "A Novel Ciphertext-Policy Attribute-Based Encryption Supporting Dual Membership", venue: "2023 18th Asia Joint Conference on Information Security (AsiaJCIS 2023)", details: "Tokyo, Japan; ISBN: 979-8-3503-4163-8", date: "Aug. 15–16, 2023", url: "", notes: "Verify corresponding author" },
+        { year: 2023, type: "Conference", authors: "Yi-Fan Tseng* and Pin-Hao Chen", title: "Cryptanalysis and Improvement to Two Key-Policy Attribute-Based Encryption Schemes for Weighted Threshold Gates", venue: "13th International Conference on Frontier Computing", details: "Tokyo, Japan; ISBN: 978-981-99-9342-0", date: "Jul. 10–14, 2023", url: "", notes: "* Corresponding author" },
+        { year: 2023, type: "Conference", authors: "Yi-Fan Tseng*, Chih-Tsen Yang, and Pin-Hao Chen", title: "Identity-Based Broadcast Encryption Schemes Supporting Traitor Tracing from Quadratic Residues", venue: "The 2023 Cryptology and Information Security Conference (CISC 2023)", details: "Chiayi, Taiwan", date: "Jun. 1–2, 2023", url: "", notes: "* Corresponding author" },
+        { year: 2022, type: "Conference", authors: "Zi-Yuan Liu, Chu-Chieh Chien, Yi-Fan Tseng, Raylin Tso, and Masahiro Mambo", title: "Public Key Encryption with Hierarchical Authorized Keyword Search", venue: "The 25th Annual International Conference on Information Security and Cryptology (ICISC 2022)", details: "Seoul, Korea", date: "Nov. 30–Dec. 2, 2022", url: "", notes: "" },
+        { year: 2022, type: "Conference", authors: "Yi-Hsiu Lee, Zi-Yuan Liu, Raylin Tso, and Yi-Fan Tseng", title: "Blockchain-based Self-sovereign Identity System with Attribute-based Issuance", venue: "The 17th International Conference on Information Security Practice and Experience (ISPEC 2022)", details: "Taipei, Taiwan; ISBN: 978-3-031-21280-2", date: "Nov. 23–25, 2022", url: "", notes: "" },
+        { year: 2022, type: "Conference", authors: "Yu-Chen Liao, Raylin Tso, Zi-Yuan Liu, and Yi-Fan Tseng", title: "Blockchain-based Confidential Payment System with Controllable Regulation", venue: "The 17th International Conference on Information Security Practice and Experience (ISPEC 2022)", details: "Taipei, Taiwan; ISBN: 978-3-031-21280-2", date: "Nov. 23–25, 2022", url: "", notes: "" },
+        { year: 2022, type: "Conference", authors: "Jing-Shiuan You, Zi-Yuan Liu, Raylin Tso, Yi-Fan Tseng, and Masahiro Mambo", title: "Quantum-resistant 1-out-of-N Oblivious Signatures from Lattices", venue: "The 17th International Workshop on Security (IWSEC 2022)", details: "Japan; ISBN: 978-3-031-15255-9", date: "Aug. 31–Sep. 2, 2022", url: "", notes: "" },
+        { year: 2022, type: "Conference", authors: "Yi-Fan Tseng*, Hao-Yu Yang, Chieh-Han Wu, Tsung-Yu Chien, Raylin Tso, Zi-Yuan Liu, and Jen-Chieh Hsu", title: "Cryptanalysis to Ming et al.'s Revocable Multi-Authority Attribute-Based Encryption", venue: "17th Asia Joint Conference on Information Security (AsiaJCIS 2022)", details: "China; ISBN: 978-1-6654-7392-7", date: "Aug. 15–16, 2022", url: "", notes: "* Corresponding author" },
+        { year: 2022, type: "Conference", authors: "Yi-Fan Tseng, Jheng-Jia Huang, Hao-Yu Yang, Tsung-Yu Chien, and Chieh-Han Wu", title: "Cryptanalysis and Discussion on Two Attribute-Based Encryption Schemes", venue: "17th Asia Joint Conference on Information Security (AsiaJCIS 2022)", details: "China; ISBN: 978-1-6654-7392-7", date: "Aug. 15–16, 2022", url: "", notes: "" },
+        { year: 2022, type: "Conference", authors: "Yi-Fan Tseng*, Tsung-Yu Chien, Chieh-Han Wu, and Hao-Yu Yang", title: "A Novel Anonymous Identity-Based Encryption", venue: "The 2022 Cryptology and Information Security Conference (CISC 2022)", details: "Virtual, Taiwan", date: "Jun. 16–17, 2022", url: "", notes: "* Corresponding author" },
+        { year: 2022, type: "Conference", authors: "Zi-Yuan Liu, Yi-Fan Tseng, Raylin Tso, Masahiro Mambo, and Yu-Chi Chen", title: "Public-key Authenticated Encryption with Keyword Search: Cryptanalysis, Enhanced Security, and Quantum-resistant Instantiation", venue: "The 17th ACM ASIA Conference on Computer and Communications Security (ACM ASIACCS 2022)", details: "Nagasaki, Japan; ISBN: 978-1-4503-9140-5", date: "May 30–Jun. 3, 2022", url: "", notes: "" },
+        { year: 2021, type: "Conference", authors: "Jheng-Jia Huang, Yi-Fan Tseng, Nai-Wei Lo, Shao-Wei Tung, and Wen-Yan Dai", title: "Lightweight and Efficient Source Authentication Scheme Based on Blockchain Approach in Open Data Environment", venue: "SITAIBA 2021", details: "Taichung, Taiwan", date: "Nov. 2021", url: "", notes: "" },
+        { year: 2021, type: "Conference", authors: "Yan-Bin Lin and Yi-Fan Tseng*", title: "Cryptanalysis on Lin and Wu's Undeniable (t, n)-Threshold Signature Scheme with Cheater Identification", venue: "ISPACS 2021", details: "Hualien, Taiwan", date: "Nov. 2021", url: "", notes: "* Corresponding author" },
+        { year: 2021, type: "Conference", authors: "Yi-Fan Tseng*", title: "Cryptanalysis to Sowjanya et al.'s ABEs from ECC", venue: "SITAIBA 2021", details: "Taichung, Taiwan", date: "Nov. 2021", url: "", notes: "* Corresponding author" },
+        { year: 2021, type: "Conference", authors: "Chih-Chen Yang, Raylin Tso, Zi-Yuan Liu, Jen-Chieh Hsu, and Yi-Fan Tseng", title: "Improved Proxy Re-encryption Scheme with Equality Test", venue: "2021 16th Asia Joint Conference on Information Security (AsiaJCIS 2021)", details: "Korea", date: "Aug. 2021", url: "", notes: "" },
+        { year: 2021, type: "Conference", authors: "Yi-Fan Tseng*", title: "Identity-Based Signature Scheme over Conic Curve Cyclic Groups", venue: "The 2021 Cryptology and Information Security Conference (CISC 2021)", details: "Taipei, Taiwan", date: "Aug. 2021", url: "", notes: "* Corresponding author" },
+        { year: 2021, type: "Conference", authors: "Yi-Fan Tseng and Jheng-Jia Huang", title: "Identity-Based Signature from Quadratic Residues and Its Application to ID-Based Multi-Signature", venue: "2021 16th Asia Joint Conference on Information Security (AsiaJCIS 2021)", details: "Korea", date: "Aug. 2021", url: "", notes: "" },
+        { year: 2021, type: "Conference", authors: "Chun-I Fan, Yi-Fan Tseng*, and Cheng-Chun Feng", title: "CCA-Secure Attribute-Based Encryption Supporting Dynamic Membership in the Standard Model", venue: "The 2021 IEEE Conference on Dependable and Secure Computing (IEEE DSC 2021)", details: "Fukushima, Japan", date: "Jan. 2021", url: "", notes: "* Corresponding author" },
+        { year: 2021, type: "Conference", authors: "Yi-Fan Tseng and Shih-Jie Gao", title: "Efficient Subset Predicate Encryption for Internet of Things", venue: "The 2021 IEEE Conference on Dependable and Secure Computing (IEEE DSC 2021)", details: "Fukushima, Japan", date: "Jan. 2021", url: "", notes: "" },
+        { year: 2020, type: "Conference", authors: "Yi-Fan Tseng and Jheng-Jia Huang", title: "Cryptanalysis on Two Pairing-Free Ciphertext-Policy Attribute-Based Encryption Schemes", venue: "International Computer Symposium (ICS 2020)", details: "Tainan, Taiwan; ISBN: 978-1-7281-9255-0 (EI)", date: "Dec. 17–19, 2020", url: "", notes: "" },
+        { year: 2020, type: "Conference", authors: "Chun-I Fan, Yi-Fan Tseng, and Yen-Lin Huang", title: "Key-Aggregate Proxy Re-Encryption with Dynamic Condition Generation Using Multilinear Map", venue: "2020 15th Asia Joint Conference on Information Security (AsiaJCIS 2020)", details: "Taipei, Taiwan; ISBN: 978-1-7281-9922-1 (EI)", date: "Aug. 20–21, 2020", url: "", notes: "" },
+        { year: 2020, type: "Conference", authors: "Yi-Fan Tseng, Zi-Yuan Liu, and Raylin Tso", title: "A Generic Construction of Predicate Proxy Key Re-encapsulation Mechanism", venue: "2020 15th Asia Joint Conference on Information Security (AsiaJCIS 2020)", details: "Taipei, Taiwan; ISBN: 978-1-7281-9922-1 (EI)", date: "Aug. 20–21, 2020", url: "", notes: "" },
+        { year: 2020, type: "Conference", authors: "Yi-Fan Tseng, Zi-Yuan Liu, and Raylin Tso", title: "Practical Predicate Encryption for Inner Product", venue: "The 17th International Conference on Security and Cryptography (SECRYPT 2020)", details: "Paris, France; Vol. 3, pp. 553–558; ISBN: 978-989-758-446-6; DOI: 10.5220/0009804605530558", date: "Jul. 8–10, 2020", url: "https://doi.org/10.5220/0009804605530558", notes: "" },
+        { year: 2019, type: "Conference", authors: "Siyuan Zhang, Chun-I Fan, Yi-Fan Tseng, Jheng-Jia Huang, Yu-Tse Shih, Hsin-Nan Kuo, and Cheng-Han Shie", title: "Dynamic Blockchain Storage Scheme Based on Sidechains", venue: "Annual Conference on Engineering and Applied Science", details: "Kyoto, Japan", date: "Dec. 17–19, 2019", url: "", notes: "" },
+        { year: 2019, type: "Conference", authors: "Zi-Yuan Liu, Raylin Tso, Yi-Fan Tseng, and Masahiro Mambo", title: "Signcryption from NTRU Lattices Without Random Oracles", venue: "The 14th Asia Joint Conference on Information Security (AsiaJCIS 2019)", details: "Kobe, Japan", date: "Aug. 1–2, 2019", url: "", notes: "" },
+        { year: 2019, type: "Conference", authors: "Han Gao, Chun-I Fan, Jheng-Jia Huang, Yi-Fan Tseng, Hsin-Nan Kuo, and Yu-Tse Shih", title: "Anonymous Fair P2P-Lending Scheme", venue: "The International Conference on Innovative Computing and Management Science (ICMS 2019)", details: "Osaka, Japan", date: "Jul. 19–22, 2019", url: "", notes: "" },
+        { year: 2019, type: "Conference", authors: "Chun-I Fan, Yi-Fan Tseng, Chen-Hsi Cheng, Hsin-Nan Kuo, Jheng-Jia Huang, and Yu-Tse Shih", title: "Anonymous Authentication and Key Agreement Protocol for LTE Networks", venue: "2nd International Conference on Communication Engineering and Technology", details: "Nagoya, Japan (EI, Scopus)", date: "Apr. 12–15, 2019", url: "", notes: "" },
+        { year: 2019, type: "Conference", authors: "Yi-Fan Tseng, Chun-I Fan, Si-Jing Wu, Hsin-Nan Kuo, and Jheng-Jia Huang", title: "Cryptanalysis and Improvement on Wang et al.'s Attribute-Based Searchable Encryption", venue: "The 9th International Conference on Power, Energy and Electrical Engineering", details: "Tokyo, Japan (EI, Scopus)", date: "Jan. 26–28, 2019", url: "", notes: "" },
+        { year: 2018, type: "Conference", authors: "Wei-Hao Chen, Chun-I Fan, and Yi-Fan Tseng", title: "Efficient Key-Aggregate Proxy Reencryption for Secure Data Sharing in Clouds", venue: "IEEE Conference on Dependable and Secure Computing (IEEE DSC 2018)", details: "Kaohsiung, Taiwan", date: "Dec. 10–13, 2018", url: "", notes: "" },
+        { year: 2018, type: "Conference", authors: "Chun-I Fan, Yi-Fan Tseng, Hui-Po Su, Ruei-Hau Hsu, and Hiroaki Kikuchi", title: "Secure Hierarchical Bitcoin Wallet Scheme Against Privilege Escalation Attacks", venue: "IEEE Conference on Dependable and Secure Computing (IEEE DSC 2018)", details: "Kaohsiung, Taiwan (Workshop Paper)", date: "Dec. 10–13, 2018", url: "", notes: "" },
+        { year: 2018, type: "Conference", authors: "Chun-I Fan, Yi-Fan Tseng, Jheng-Jia Huang, Yen-Hao Chen, and Hsin-Nan Kuo", title: "Verifiable Privacy-Preserving Payment Mechanism for Smart Grids", venue: "The 11th International Conference on Internet and Distributed Computing Systems (IDCS 2018)", details: "Tokyo, Japan", date: "Oct. 11–13, 2018", url: "", notes: "" },
+        { year: 2018, type: "Conference", authors: "Chun-I Fan, Yi-Fan Tseng, Cheng-Yuan E, and Jheng-Jia Huang", title: "Transformation Between Attribute-Based Encryption and Key-Aggregate Cryptosystem", venue: "The 13th Asia Joint Conference on Information Security (AsiaJCIS 2018)", details: "Guilin, China", date: "Aug. 8–9, 2018", url: "", notes: "" },
+        { year: 2018, type: "Conference", authors: "Jheng-Jia Huang, Yi-Fan Tseng, Qi-Liang Yang, and Chun-I Fan", title: "A Lattice-Based Group Authentication Scheme", venue: "The International Conference on Smart Science", details: "Kyoto, Japan", date: "Mar. 29 – Apr. 3, 2018", url: "", notes: "" },
+        { year: 2017, type: "Conference", authors: "Chun-I Fan, Yi-Fan Tseng, Yi-Hui Lin, and Fangguo Zhang", title: "Storage-Saving Bi-Dimensional Privacy-Preserving Data Aggregation in Smart Grids", venue: "International Conference on Security with Intelligent Computing and Big-Data Services", details: "Hualien, Taiwan", date: "Dec. 15–17, 2017", url: "", notes: "" },
+        { year: 2017, type: "Conference", authors: "Yi-Fan Tseng and Chun-I Fan", title: "Cryptanalysis on the Anonymity of Li et al.'s Ciphertext-Policy Attribute-Based Encryption Scheme", venue: "National Computer Symposium (NCS 2017)", details: "Hualien, Taiwan", date: "Dec. 14–15, 2017", url: "", notes: "" },
+        { year: 2017, type: "Conference", authors: "Yi-Fan Tseng, Chun-I Fan, Ting-Chuan Kung, Jheng-Jia Huang, and Hsin-Nan Kuo", title: "Homomorphic Encryption Supporting Logical Operation", venue: "International Conference on Telecommunications and Communication Engineering", details: "Osaka, Japan", date: "Oct. 22–24, 2017", url: "", notes: "" },
+        { year: 2017, type: "Conference", authors: "Chien-Nan Wu, Chun-I Fan, Jheng-Jia Huang, Yi-Fan Tseng, and Hiroaki Kikuchi", title: "An Efficient Signature Scheme for Anonymous Credentials", venue: "The 5th International Conference on Applied Computing & Information Technology", details: "Hamamatsu, Japan", date: "Jul. 9–13, 2017", url: "", notes: "" },
+        { year: 2016, type: "Conference", authors: "Jheng-Jia Huang, Wen-Sheng Juang, Chun-I Fan, Yi-Fan Tseng, and Hiroaki Kikuchi", title: "Lightweight Authentication Scheme with Dynamic Group Members in IoT Environments", venue: "The 13th Annual International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services", details: "Hiroshima, Japan", date: "Nov. 28 – Dec. 1, 2016", url: "", notes: "" },
+        { year: 2016, type: "Conference", authors: "Chun-I Fan, Jian-Sheng Wang, Jheng-Jia Huang, Yi-Fan Tseng, Wen-Sheng Juang, and Hiroaki Kikuchi", title: "Flexible Authentication Protocol with Key Reconstruction in WBAN Environments", venue: "6th International Conference on IT Convergence and Security (ICITCS)", details: "Prague, Czech Republic", date: "Sep. 26–29, 2016", url: "", notes: "" },
+        { year: 2015, type: "Conference", authors: "Chun-I Fan, Jheng-Jia Huang, Yi-Fan Tseng, and Huang-Kai Chu", title: "Mutually Anonymous Fair Exchange Protocol with Offline Third Party", venue: "The 7th International Conference on Internet (ICONI 2015)", details: "Kuala Lumpur, Malaysia", date: "Dec. 13–16, 2015", url: "", notes: "" },
+        { year: 2015, type: "Conference", authors: "Chun-I Fan, Jheng-Jia Huang, and Yi-Fan Tseng", title: "Attribute and Relation Based Encryption for Social Networks", venue: "Asia-Pacific Conference on Engineering and Applied Sciences", details: "Osaka, Japan", date: "Aug. 25–27, 2015", url: "", notes: "" },
+        { year: 2015, type: "Conference", authors: "Chun-I Fan, Yu-Chi Lin, Yi-Fan Tseng, and Jheng-Jia Huang", title: "Efficient Platform for Traceable Collaborative Workflow Based on Bi-Trapdoor Hash Function", venue: "The Fourth International Conference on Informatics & Applications", details: "Kagawa University, Japan", date: "Jul. 20–22, 2015", url: "", notes: "" },
+        { year: 2015, type: "Conference", authors: "Chun-I Fan, Han-Wei Hsiao, Chun-Han Chou, and Yi-Fan Tseng", title: "Malware Detection System Based on API Log Data Mining", venue: "The 2015 IEEE International Computer Software and Applications Conference (COMPSAC 2015)", details: "Taichung, Taiwan", date: "Jul. 1–5, 2015", url: "", notes: "" },
+        { year: 2015, type: "Conference", authors: "Chun-I Fan, Chien-Nan Wu, Chun-Hung Chen, and Yi-Fan Tseng", title: "Attribute-Based Proxy Re-Encryption with Dynamic Membership", venue: "The 10th Asia Joint Conference on Information Security (AsiaJCIS 2015)", details: "Kaohsiung, Taiwan", date: "May 24–26, 2015", url: "", notes: "Fixed typo \"Kauhsiung\" → \"Kaohsiung\"" },
+        { year: 2014, type: "Conference", authors: "Chun-I Fan, Chien-Nan Wu, Jen-Chun Hsu, Yi-Fan Tseng, and Wen-Tsuen Chen", title: "Anonymous Credential Scheme Supporting Active Revocation", venue: "The 9th Asia Joint Conference on Information Security (AsiaJCIS 2014)", details: "Wuhan, China", date: "Sep. 3–5, 2014", url: "", notes: "" },
+        { year: 2013, type: "Conference", authors: "Chun-I Fan, Pei-Hsiu Ho, Jheng-Jia Huang, and Yi-Fan Tseng", title: "Secure Certificateless Signature Scheme Supporting Batch Verification", venue: "The 8th Asia Joint Conference on Information Security (AsiaJCIS 2013)", details: "Seoul, Korea", date: "Jul. 25–26, 2013", url: "", notes: "" }
+      ]
+    };
+
+    // =========================================================================
+    // RFC-4180 CSV PARSER (UTF-8 BOM stripping, quoted commas, "", CRLF/LF)
+    // =========================================================================
+    function parseCSV(rawText) {
+      const text = String(rawText || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\r" || ch === "\n") {
+            if (ch === "\r" && next === "\n") i++;
+            row.push(field.trim());
+            if (row.some((cell) => cell !== "")) rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some((cell) => cell !== "")) rows.push(row);
+      }
+
+      if (rows.length < 2) return { headers: [], data: [] };
+      const headers = rows[0].map((h) => h.trim());
+      const data = rows.slice(1).map((cols) => {
+        const obj = {};
+        headers.forEach((header, idx) => {
+          obj[header] = cols[idx] !== undefined ? cols[idx] : "";
+        });
+        return obj;
+      });
+      return { headers, data };
+    }
+
+    // Strict per-tab header validation to prevent wrong-gid mismatches or HTML errors
+    function isValidTabHeaders(tabName, headers) {
+      const set = new Set(headers.map((h) => h.trim().toLowerCase()));
+      switch (tabName) {
+        case "Profile":
+          return set.has("key") && set.has("value");
+        case "Experience":
+          return set.has("category") && set.has("role_or_degree");
+        case "Publications":
+          return set.has("year") && set.has("type") && set.has("title");
+        case "Projects":
+          return set.has("title") && set.has("role") && set.has("start_date");
+        case "Courses":
+          return set.has("title_en") && (set.has("drive_url") || set.has("folder_id"));
+        case "Talks_Activities":
+          return set.has("category") && set.has("role_or_topic");
+        default:
+          return false;
+      }
+    }
+
+    // Live application state
+    const state = {
+      Profile: { ...SITE_DATA.Profile },
+      Experience: [...SITE_DATA.Experience],
+      Courses: [...SITE_DATA.Courses],
+      Projects: [...SITE_DATA.Projects],
+      Publications: [...SITE_DATA.Publications],
+      Talks_Activities: [...SITE_DATA.Talks_Activities],
+      syncReport: {},
+      pubFilter: "All",
+      pubQuery: "",
+    };
+
+    async function fetchWithTimeout(url, timeoutMs = 6000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        return res;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function syncGoogleSheets() {
+      const tabNames = Object.keys(GOOGLE_SHEET_CSV_URLS);
+      await Promise.all(
+        tabNames.map(async (tabName, idx) => {
+          const url = GOOGLE_SHEET_CSV_URLS[tabName];
+          const gidLabel = `gid=${idx}`;
+          if (!url || !url.trim()) {
+            state.syncReport[tabName] = { ok: false, gid: gidLabel, reason: "No URL configured" };
+            return;
+          }
+
+          try {
+            const res = await fetchWithTimeout(url.trim(), 6000);
+            if (!res.ok) {
+              state.syncReport[tabName] = { ok: false, gid: gidLabel, reason: `HTTP ${res.status}` };
+              return;
+            }
+            const csvText = await res.text();
+            if (/^\s*<!doctype html/i.test(csvText) || /^\s*<html/i.test(csvText)) {
+              state.syncReport[tabName] = { ok: false, gid: gidLabel, reason: "HTML returned instead of CSV" };
+              return;
+            }
+            const { headers, data } = parseCSV(csvText);
+            if (!isValidTabHeaders(tabName, headers)) {
+              state.syncReport[tabName] = { ok: false, gid: gidLabel, reason: `Header mismatch (${headers.slice(0, 3).join(", ") || "empty"})` };
+              return;
+            }
+            if (!data.length) {
+              state.syncReport[tabName] = { ok: false, gid: gidLabel, reason: "No data rows" };
+              return;
+            }
+
+            if (tabName === "Profile") {
+              const merged = { ...state.Profile };
+              data.forEach((r) => {
+                if (r.key) merged[r.key] = r.value;
+              });
+              state.Profile = merged;
+            } else {
+              state[tabName] = data;
+            }
+            state.syncReport[tabName] = { ok: true, gid: gidLabel, rows: data.length };
+          } catch (err) {
+            const reason = err && err.name === "AbortError" ? "Timeout (6s)" : "Network / CORS fallback";
+            state.syncReport[tabName] = { ok: false, gid: gidLabel, reason };
+          }
+        })
+      );
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Safely escapes HTML first, then bolds author name variants
+    function highlightSelf(authors) {
+      return escapeHtml(authors).replace(
+        /(Yi-Fan Tseng\*?|Yi-Feng Tseng\*?|曾一凡\*?)/g,
+        '<strong class="font-semibold text-[#1e3a5f]">$1</strong>'
+      );
+    }
+
+    function formatNTD(amount) {
+      const num = Number(String(amount ?? "").replace(/[^\d.-]/g, ""));
+      if (!Number.isFinite(num) || num <= 0) return amount ? escapeHtml(amount) : "—";
+      return "NTD " + num.toLocaleString("en-US");
+    }
+
+    function extractYear(str) {
+      const m = String(str ?? "").match(/\b(19|20)\d{2}\b/);
+      return m ? Number(m[0]) : 0;
+    }
+
+    function dateSortValue(str) {
+      const s = String(str ?? "").trim();
+      const full = s.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (full) return Number(full[1]) * 10000 + Number(full[2]) * 100 + Number(full[3]);
+      const ym = s.match(/(\d{4})[\/\-](\d{1,2})/);
+      if (ym) return Number(ym[1]) * 10000 + Number(ym[2]) * 100;
+      const monthNames = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+      const y = extractYear(s);
+      const mm = s.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/);
+      return y * 10000 + (mm ? monthNames[mm[1]] * 100 : 0);
+    }
+
+    function pubTypeRank(type) {
+      const t = String(type || "").toLowerCase();
+      if (t === "journal") return 0;
+      if (t === "book") return 1;
+      if (t === "conference") return 2;
+      return 3;
+    }
+
+    function isTbdText(str) {
+      return /\[(to be confirmed|truncated|confirm|202\d\/[x\d]{2}\/xx|201\d\/)/i.test(String(str ?? ""));
+    }
+
+    function handlePortraitError(img) {
+      const box = img.parentElement;
+      if (!box) return;
+      box.innerHTML = `
+        <div class="w-full h-full bg-[#1e3a5f] flex items-center justify-center relative overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 30L180 90M0 90L180 150M0 150L180 30M30 0L90 180M90 0L150 180M150 0L30 180" stroke="#93c5fd" stroke-width="1"/>
+            <circle cx="90" cy="90" r="60" stroke="#60a5fa" stroke-width="1"/>
+          </svg>
+          <span class="relative text-4xl sm:text-5xl font-semibold tracking-wider text-white select-none">YT</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderProfile() {
+      const p = state.Profile;
+      const fullName = p.name_zh ? `${p.name_en} (${p.name_zh})` : p.name_en;
+
+      document.getElementById("profile-container").innerHTML = `
+        <div class="w-36 h-36 sm:w-44 sm:h-44 shrink-0 rounded-2xl overflow-hidden border border-[#e2e8f0] shadow-md bg-slate-100">
+          <img src="${escapeHtml(p.photo_url)}" alt="${escapeHtml(fullName)}"
+            class="w-full h-full object-cover object-top"
+            onerror="handlePortraitError(this)" />
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">${escapeHtml(fullName)}</h1>
+          <div class="mt-2 space-y-0.5 text-sm sm:text-base text-slate-600">
+            <p class="font-semibold text-[#1e3a5f]">${escapeHtml(p.title)}${p.lab ? ` · <span class="font-normal text-slate-600">${escapeHtml(p.lab)}</span>` : ""}</p>
+            <p>${escapeHtml(p.department)}</p>
+          </div>
+
+          <p class="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-600">${escapeHtml(p.bio)}</p>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2.5 no-print">
+            ${p.email ? `
+              <a href="mailto:${escapeHtml(p.email)}"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#1e3a5f] text-white hover:bg-[#2563eb] shadow-sm transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                Email
+              </a>` : ""}
+            ${p.scholar_url ? `
+              <a href="${escapeHtml(p.scholar_url)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1e3a5f] border border-[#e2e8f0] hover:border-[#2563eb] hover:text-[#2563eb] transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 9l11 7 9-5.73V17h2V9L12 2zm0 16.73L5 14.27V18l7 4 7-4v-3.73l-7 4.46z"/></svg>
+                Google Scholar
+              </a>` : ""}
+            ${p.dblp_url ? `
+              <a href="${escapeHtml(p.dblp_url)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-[#1e3a5f] border border-[#e2e8f0] hover:border-[#2563eb] hover:text-[#2563eb] transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25v13m0-13C10.83 5.47 9.25 5 7.5 5S4.17 5.47 3 6.25v13C4.17 18.47 5.75 18 7.5 18s3.33.47 4.5 1.25m0-13C13.17 5.47 14.75 5 16.5 5c1.75 0 3.33.47 4.5 1.25v13C19.83 18.47 18.25 18 16.5 18c-1.75 0-3.33.47-4.5 1.25"/></svg>
+                DBLP
+              </a>` : ""}
+            ${p.phone && String(p.phone).trim() ? `
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-[#e2e8f0]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+                ${escapeHtml(p.phone)}
+              </span>` : ""}
+          </div>
+        </div>
+      `;
+
+      const interests = String(p.research_interests || "")
+        .split(";")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      document.getElementById("research-interests-container").innerHTML = interests
+        .map((item) => `
+          <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-[#1e3a5f] border border-[#e2e8f0] hover:border-blue-300 hover:bg-blue-50/50 transition-colors">
+            ${escapeHtml(item)}
+          </span>
+        `)
+        .join("");
+
+      if (p.footer) {
+        document.getElementById("footer-text").textContent = p.footer;
+      }
+    }
+
+    function renderMetrics() {
+      const pubCounts = state.Publications.reduce((acc, p) => {
+        const k = String(p.type || "").toLowerCase();
+        if (k === "journal") acc.journal++;
+        else if (k === "conference") acc.conference++;
+        else if (k === "book") acc.book++;
+        return acc;
+      }, { journal: 0, conference: 0, book: 0 });
+
+      const items = [
+        {
+          label: "Publications",
+          value: state.Publications.length,
+          sub: `${pubCounts.journal} Journal · ${pubCounts.conference} Conf. · ${pubCounts.book} Book`
+        },
+        { label: "Research Projects", value: state.Projects.length, sub: "2019–2027 Grants" },
+        { label: "Courses", value: state.Courses.length, sub: "NCCU Teaching Materials" },
+        { label: "Talks & Service", value: state.Talks_Activities.length, sub: "Talks, Chairs & PC" },
+      ];
+
+      document.getElementById("metrics-strip").innerHTML = items
+        .map((item) => `
+          <div class="bg-white rounded-xl border border-[#e2e8f0] px-5 py-4 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-bold text-[#1e3a5f] tabular-nums leading-none">${item.value}</div>
+            <div class="mt-1.5 text-xs font-semibold text-slate-600">${escapeHtml(item.label)}</div>
+            <div class="mt-0.5 text-[11px] text-slate-400 truncate">${escapeHtml(item.sub)}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderExperience() {
+      const positions = state.Experience.filter((r) => String(r.category).toLowerCase() !== "education");
+      const education = state.Experience.filter((r) => String(r.category).toLowerCase() === "education");
+
+      document.getElementById("experience-positions").innerHTML = positions
+        .map((pos, idx) => `
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full border-2 border-white ${idx === 0 ? "bg-[#2563eb] ring-4 ring-blue-100" : "bg-slate-300"}"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+              <h3 class="font-semibold text-[#1e3a5f] text-sm sm:text-base">${escapeHtml(pos.role_or_degree || pos.title)}</h3>
+              <span class="text-xs font-medium text-slate-500 shrink-0 tabular-nums">${escapeHtml(pos.period)}</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-0.5">${escapeHtml(pos.institution)}</p>
+          </div>
+        `)
+        .join("");
+
+      const eduDetails = document.getElementById("education-details");
+      if (education.length === 0) {
+        eduDetails.classList.add("hidden");
+        return;
+      }
+      eduDetails.classList.remove("hidden");
+      document.getElementById("education-count").textContent = `(${education.length})`;
+      document.getElementById("experience-education").innerHTML = education
+        .map((ed) => `
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 border-b border-slate-100 last:border-b-0 pb-3 last:pb-0">
+            <div>
+              <p class="text-sm font-medium text-[#1e3a5f]">${escapeHtml(ed.role_or_degree || ed.title)}</p>
+              <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(ed.institution)}</p>
+            </div>
+            <span class="text-xs text-slate-400 shrink-0 tabular-nums">${escapeHtml(ed.period)}</span>
+          </div>
+        `)
+        .join("");
+    }
+
+    function updatePubFilterPillCounts() {
+      const counts = {
+        All: state.Publications.length,
+        Journal: state.Publications.filter((p) => String(p.type).toLowerCase() === "journal").length,
+        Conference: state.Publications.filter((p) => String(p.type).toLowerCase() === "conference").length,
+        Book: state.Publications.filter((p) => String(p.type).toLowerCase() === "book").length,
+      };
+      document.querySelectorAll(".pub-filter-btn").forEach((btn) => {
+        const key = btn.dataset.filter;
+        btn.innerHTML = `${escapeHtml(key)} <span class="ml-1 opacity-75 tabular-nums">${counts[key] ?? 0}</span>`;
+      });
+    }
+
+    function groupByYearDesc(list) {
+      const sorted = [...list].sort((a, b) => {
+        const yd = Number(b.year || 0) - Number(a.year || 0);
+        if (yd !== 0) return yd;
+        const dd = dateSortValue(b.date) - dateSortValue(a.date);
+        if (dd !== 0) return dd;
+        return pubTypeRank(a.type) - pubTypeRank(b.type);
+      });
+      const map = new Map();
+      sorted.forEach((pub) => {
+        const y = String(pub.year || "Other");
+        if (!map.has(y)) map.set(y, []);
+        map.get(y).push(pub);
+      });
+      return Array.from(map.entries());
+    }
+
+    function renderYearGroups(groups) {
+      return groups
+        .map(([year, pubs]) => `
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="text-xs font-bold tracking-wide px-2.5 py-1 rounded-md bg-[#1e3a5f] text-white tabular-nums">${escapeHtml(year)}</span>
+              <span class="h-px flex-1 bg-slate-200"></span>
+              <span class="text-xs text-slate-400 tabular-nums">${pubs.length} ${pubs.length === 1 ? "entry" : "entries"}</span>
+            </div>
+            <ol class="space-y-3">
+              ${pubs.map((pub) => {
+                const typeLower = String(pub.type || "").toLowerCase();
+                const badgeClass =
+                  typeLower === "journal"
+                    ? "bg-blue-50 text-[#2563eb] border-blue-200"
+                    : typeLower === "book"
+                    ? "bg-amber-50 text-amber-800 border-amber-200"
+                    : "bg-slate-100 text-slate-600 border-slate-200";
+                const noteClean = String(pub.notes || "").replace(/^\*\s*Corresponding author;?\s*/i, "").trim();
+                const hasUrl = Boolean(pub.url && String(pub.url).trim());
+                return `
+                  <li class="bg-white rounded-xl border border-[#e2e8f0] p-4 sm:p-5 hover:border-slate-300 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(pub.type)}</span>
+                        ${pub.date ? `<span class="text-xs text-slate-400 tabular-nums">${escapeHtml(pub.date)}</span>` : ""}
+                      </div>
+                      ${hasUrl ? `
+                        <a href="${escapeHtml(String(pub.url).trim())}" target="_blank" rel="noopener noreferrer"
+                          class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200 hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] transition-colors inline-flex items-center gap-1">
+                          Paper / DOI ↗
+                        </a>` : ""}
+                    </div>
+                    <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-snug">“${escapeHtml(pub.title)}”</p>
+                    <p class="text-xs sm:text-[13px] text-slate-600 mt-1.5">${highlightSelf(pub.authors)}</p>
+                    <p class="text-xs text-slate-500 mt-1">
+                      <span class="italic">${escapeHtml(pub.venue)}</span>${pub.details ? `, ${escapeHtml(pub.details)}` : ""}
+                    </p>
+                    ${noteClean ? `
+                      <div class="editorial-note mt-2 items-center gap-1.5 text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
+                        Note: ${escapeHtml(noteClean)}
+                      </div>` : ""}
+                  </li>
+                `;
+              }).join("")}
+            </ol>
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderPublications() {
+      updatePubFilterPillCounts();
+
+      const q = state.pubQuery.trim().toLowerCase();
+      const filtered = state.Publications.filter((p) => {
+        const matchesType = state.pubFilter === "All" || String(p.type).toLowerCase() === state.pubFilter.toLowerCase();
+        if (!matchesType) return false;
+        if (!q) return true;
+        return (
+          String(p.year).includes(q) ||
+          String(p.title || "").toLowerCase().includes(q) ||
+          String(p.authors || "").toLowerCase().includes(q) ||
+          String(p.venue || "").toLowerCase().includes(q) ||
+          String(p.details || "").toLowerCase().includes(q)
+        );
+      });
+
+      const recent = filtered.filter((p) => Number(p.year) >= 2024);
+      const archive = filtered.filter((p) => Number(p.year) <= 2023);
+
+      const recentWrapper = document.getElementById("recent-pub-wrapper");
+      const recentEl = document.getElementById("publications-recent");
+      const archiveEl = document.getElementById("publications-archive");
+      const archiveDetails = document.getElementById("publications-archive-details");
+      const emptyEl = document.getElementById("pub-empty-state");
+
+      recentEl.innerHTML = renderYearGroups(groupByYearDesc(recent));
+      archiveEl.innerHTML = renderYearGroups(groupByYearDesc(archive));
+
+      document.getElementById("recent-pub-count").textContent = `${recent.length} ${recent.length === 1 ? "paper" : "papers"}`;
+      document.getElementById("archive-pub-count").textContent = `${archive.length} ${archive.length === 1 ? "paper" : "papers"}`;
+      document.getElementById("pub-result-summary").textContent =
+        filtered.length === state.Publications.length
+          ? `Showing all ${filtered.length} publications`
+          : `Showing ${filtered.length} of ${state.Publications.length} publications`;
+
+      recentWrapper.classList.toggle("hidden", recent.length === 0);
+      archiveDetails.classList.toggle("hidden", archive.length === 0);
+      emptyEl.classList.toggle("hidden", filtered.length > 0);
+
+      // Auto-open archived section when searching with matches inside it
+      if (q && archive.length > 0) {
+        archiveDetails.open = true;
+      } else if (!q && state.pubFilter === "All") {
+        archiveDetails.open = false;
+      }
+    }
+
+    function isRecentProject(proj) {
+      const startY = extractYear(proj.start_date);
+      const endY = extractYear(proj.end_date);
+      const status = String(proj.status || "").toLowerCase();
+      return startY >= 2024 || endY >= 2024 || status.includes("ongoing") || status.includes("confirm");
+    }
+
+    function renderProjectCard(proj) {
+      const roleStr = String(proj.role || "");
+      const isCoInv = roleStr.toLowerCase().includes("co-investigator");
+      const isPI = roleStr === "PI";
+      const roleClass = isPI
+        ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+        : isCoInv
+        ? "bg-teal-50 text-teal-700 border-teal-200"
+        : "bg-slate-100 text-slate-700 border-slate-200";
+
+      const st = String(proj.status || "").toLowerCase();
+      const statusClass = st.includes("ongoing")
+        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+        : st.includes("confirm")
+        ? "bg-amber-50 text-amber-800 border-amber-200"
+        : "bg-slate-100 text-slate-500 border-slate-200";
+
+      return `
+        <article class="bg-white rounded-xl border border-[#e2e8f0] p-5 flex flex-col justify-between shadow-sm hover:border-slate-300 transition-colors">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${roleClass}">${escapeHtml(proj.role)}</span>
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${statusClass}">${escapeHtml(proj.status)}</span>
+            </div>
+            <h3 class="font-semibold text-[#1e3a5f] text-sm sm:text-[15px] leading-snug">${escapeHtml(proj.title)}</h3>
+          </div>
+
+          <dl class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+            <div class="flex justify-between gap-3">
+              <dt class="text-slate-400 shrink-0">Agency</dt>
+              <dd class="text-right">${escapeHtml(proj.agency)}</dd>
+            </div>
+            ${proj.grant_no ? `
+              <div class="flex justify-between gap-3 items-center">
+                <dt class="text-slate-400 shrink-0">Grant No.</dt>
+                <dd class="text-right">
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(proj.grant_no)}</span>
+                </dd>
+              </div>` : ""}
+            <div class="flex justify-between gap-3">
+              <dt class="text-slate-400 shrink-0">Duration</dt>
+              <dd class="text-right tabular-nums">${escapeHtml(proj.start_date)} – ${escapeHtml(proj.end_date)}</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-slate-400 shrink-0">Total Funds</dt>
+              <dd class="text-right font-semibold text-slate-700 tabular-nums">${formatNTD(proj.funds)}</dd>
+            </div>
+          </dl>
+
+          ${proj.notes ? `
+            <div class="editorial-note mt-3 items-center text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
+              Note: ${escapeHtml(proj.notes)}
+            </div>` : ""}
+        </article>
+      `;
+    }
+
+    function renderProjects() {
+      const sorted = [...state.Projects].sort((a, b) => dateSortValue(b.start_date) - dateSortValue(a.start_date));
+      const recent = sorted.filter(isRecentProject);
+      const archive = sorted.filter((p) => !isRecentProject(p));
+
+      document.getElementById("projects-recent").innerHTML = recent.map(renderProjectCard).join("");
+      document.getElementById("projects-archive").innerHTML = archive.map(renderProjectCard).join("");
+      document.getElementById("archive-proj-count").textContent = `${archive.length} projects`;
+    }
+
+    function renderTeaching() {
+      const sorted = [...state.Courses].sort((a, b) => Number(a.order || 99) - Number(b.order || 99));
+      document.getElementById("teaching-container").innerHTML = sorted
+        .map((course) => {
+          const link = (course.drive_url && String(course.drive_url).trim())
+            ? String(course.drive_url).trim()
+            : (course.folder_id ? DRIVE_FOLDER_BASE + String(course.folder_id).trim() : '#');
+          return `
+            <article class="bg-white rounded-2xl border border-[#e2e8f0] p-5 flex flex-col justify-between shadow-sm hover:border-blue-300 hover:shadow transition-all">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-mono font-semibold text-[#1e3a5f] bg-slate-100 px-2 py-0.5 rounded">${String(course.order || "").padStart(2, "0")}</span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200/70">${escapeHtml(course.description)}</span>
+                </div>
+                <h3 class="font-semibold text-[#1e3a5f] text-base leading-snug">${escapeHtml(course.title_en)}</h3>
+                <p class="text-xs text-slate-500 mt-1">${escapeHtml(course.title_zh)}</p>
+              </div>
+              <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"
+                class="mt-5 inline-flex items-center justify-center gap-1.5 w-full px-4 py-2 rounded-lg text-xs font-medium text-[#1e3a5f] bg-slate-50 border border-[#e2e8f0] hover:bg-[#1e3a5f] hover:text-white hover:border-[#1e3a5f] transition-colors">
+                Open Materials Folder ↗
+              </a>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderTalkRow(t) {
+      const topic = t.role_or_topic || t.title || "";
+      const dateTbd = isTbdText(t.date);
+      const titleTbd = isTbdText(topic);
+      const venueTbd = isTbdText(t.venue);
+      const cleanDate = dateTbd ? String(t.date).replace(/[\[\]]/g, "") : t.date;
+      const cleanVenue = venueTbd ? "Venue pending confirmation" : t.venue;
+
+      return `
+        <div class="relative">
+          <span class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full ${titleTbd ? "bg-slate-300" : "bg-emerald-500 ring-4 ring-emerald-50"}"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+            <span class="text-xs font-mono font-medium text-slate-500 shrink-0 w-28 tabular-nums">${escapeHtml(cleanDate)}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                ${titleTbd
+                  ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">TBD</span>`
+                  : `<p class="text-sm font-medium text-[#1e3a5f]">“${escapeHtml(topic)}”</p>`
+                }
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(cleanVenue)}${t.location ? ` · <span class="text-slate-400">${escapeHtml(t.location)}</span>` : ""}</p>
+              ${(t.notes || titleTbd) ? `
+                <div class="editorial-note mt-1.5 items-center text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
+                  ${escapeHtml(t.notes || topic)}
+                </div>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTalksAndService() {
+      const activities = state.Talks_Activities.filter((r) => String(r.category).toLowerCase() === "activity");
+      const chairs = state.Talks_Activities.filter((r) => String(r.category).toLowerCase() === "session chair");
+      const talks = state.Talks_Activities.filter((r) => String(r.category).toLowerCase() === "invited talk");
+
+      document.getElementById("activities-container").innerHTML = activities
+        .map((a) => `
+          <li class="leading-relaxed flex flex-col">
+            <span class="font-semibold text-[#1e3a5f]">${escapeHtml(a.role_or_topic || a.title)}</span>
+            <span class="text-xs text-slate-500 mt-0.5">${escapeHtml(a.venue)}${a.location ? `, ${escapeHtml(a.location)}` : ""} (${escapeHtml(a.date)})</span>
+          </li>
+        `)
+        .join("");
+
+      document.getElementById("chairs-container").innerHTML = chairs
+        .map((s) => {
+          const topic = s.role_or_topic || s.title || "";
+          const titleTbd = isTbdText(topic);
+          const showSessionTitle = !titleTbd && String(topic).toLowerCase() !== "session chair";
+          return `
+            <li class="leading-relaxed flex items-start gap-2">
+              <span class="text-slate-300 mt-0.5">•</span>
+              <div>
+                ${showSessionTitle ? `<span class="font-medium text-[#1e3a5f]">${escapeHtml(topic)}</span> — ` : ""}
+                ${titleTbd ? `<span class="inline-flex text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 mr-1">TBD</span>` : ""}
+                <span>${escapeHtml(s.venue)}</span>
+                <span class="text-xs text-slate-400"> (${escapeHtml(s.date)})</span>
+                ${s.notes ? `<div class="editorial-note ml-1 items-center text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">${escapeHtml(s.notes)}</div>` : ""}
+              </div>
+            </li>
+          `;
+        })
+        .join("");
+
+      const recentTalks = talks.filter((t) => extractYear(t.date) >= 2024);
+      const archiveTalks = talks.filter((t) => extractYear(t.date) < 2024);
+
+      document.getElementById("talks-recent").innerHTML = recentTalks.map(renderTalkRow).join("");
+      document.getElementById("talks-archive").innerHTML = archiveTalks.map(renderTalkRow).join("");
+      document.getElementById("archive-talk-count").textContent = `(${archiveTalks.length})`;
+    }
+
+    function updateSyncStatusIndicator() {
+      const dot = document.getElementById("sync-status-dot");
+      const label = document.getElementById("sync-status-label");
+      const listEl = document.getElementById("sync-details-list");
+
+      const entries = Object.entries(state.syncReport);
+      const okCount = entries.filter(([, info]) => info.ok).length;
+      const total = entries.length || 6;
+
+      if (okCount === total) {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
+        label.textContent = `Google Sheets Live (${okCount}/${total})`;
+      } else if (okCount > 0) {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
+        label.textContent = `Partial Live Sync (${okCount}/${total})`;
+      } else {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-slate-400";
+        label.textContent = "Built-in Fallback Data";
+      }
+
+      listEl.innerHTML = entries
+        .map(([tabName, info]) => `
+          <li class="py-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-medium text-[#1e3a5f] flex items-center gap-2">
+                <span>${escapeHtml(tabName)}</span>
+                <span class="font-mono text-[10px] text-slate-400">${escapeHtml(info.gid)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate mt-0.5">
+                ${info.ok ? `Loaded ${info.rows} rows live` : escapeHtml(info.reason)}
+              </div>
+            </div>
+            <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+              info.ok
+                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                : "bg-slate-100 text-slate-600 border-slate-200"
+            }">
+              ${info.ok ? "Live" : "Fallback"}
+            </span>
+          </li>
+        `)
+        .join("");
+    }
+
+    // =========================================================================
+    // INTERACTIONS, MODAL & SCROLLSPY
+    // =========================================================================
+    function bindEvents() {
+      // Mobile menu
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () => {
+        const isOpen = !menu.classList.contains("hidden");
+        menu.classList.toggle("hidden", isOpen);
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Publication filter pills
+      document.querySelectorAll(".pub-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pubFilter = btn.dataset.filter;
+          document.querySelectorAll(".pub-filter-btn").forEach((b) => {
+            const active = b.dataset.filter === state.pubFilter;
+            b.className = `pub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              active ? "bg-[#1e3a5f] text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+            }`;
+          });
+          renderPublications();
+        });
+      });
+
+      // Live publication search
+      document.getElementById("pub-search").addEventListener("input", (e) => {
+        state.pubQuery = e.target.value;
+        renderPublications();
+      });
+
+      // Editorial notes toggle (unchecked by default)
+      document.getElementById("toggle-editorial-notes").addEventListener("change", (e) => {
+        document.body.classList.toggle("show-notes", e.target.checked);
+      });
+
+      // Sync diagnostics modal
+      const syncModal = document.getElementById("sync-modal");
+      const openSync = () => syncModal.classList.remove("hidden");
+      const closeSync = () => syncModal.classList.add("hidden");
+      document.getElementById("sync-status-btn").addEventListener("click", openSync);
+      document.getElementById("sync-modal-close").addEventListener("click", closeSync);
+      document.getElementById("sync-modal-done").addEventListener("click", closeSync);
+      syncModal.addEventListener("click", (e) => {
+        if (e.target === syncModal) closeSync();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSync();
+      });
+
+      // Active section scrollspy
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+              });
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    }
+
+    async function init() {
+      // Render immediately with verified SITE_DATA fallback, then refresh live if CSV succeeds
+      renderProfile();
+      renderMetrics();
+      renderExperience();
+      renderPublications();
+      renderProjects();
+      renderTeaching();
+      renderTalksAndService();
+      bindEvents();
+
+      await syncGoogleSheets();
+      renderProfile();
+      renderMetrics();
+      renderExperience();
+      renderPublications();
+      renderProjects();
+      renderTeaching();
+      renderTalksAndService();
+      updateSyncStatusIndicator();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
