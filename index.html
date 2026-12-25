@@ -153,16 +153,12 @@
 
         <!-- Research Interests Pill Badges -->
         <div class="mt-8 pt-6 border-t border-slate-100">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Research Interests</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Research Interests</h3>
+          <p class="text-xs text-slate-500 italic mb-3">Including, but not limited to:</p>
           <div id="research-interests-container" class="flex flex-wrap gap-2">
             <!-- Populated dynamically -->
           </div>
         </div>
-      </div>
-
-      <!-- Dynamic Summary Metric Strip -->
-      <div id="metrics-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <!-- Populated dynamically -->
       </div>
 
       <!-- Experience Timeline + Collapsible Education -->
@@ -174,10 +170,7 @@
 
         <details id="education-details" class="mt-8 pt-5 border-t border-slate-100 group">
           <summary class="cursor-pointer flex items-center justify-between text-sm font-semibold text-[#1e3a5f] hover:text-[#2563eb] transition-colors py-1">
-            <span class="flex items-center gap-2">
-              Education
-              <span id="education-count" class="text-xs font-normal text-slate-400"></span>
-            </span>
+            <span class="flex items-center gap-2">Education</span>
             <svg class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -220,6 +213,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
           <span id="pub-result-summary">Showing all publications</span>
           <label class="inline-flex items-center gap-2 cursor-pointer select-none hover:text-[#1e3a5f]">
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none hover:text-[#1e3a5f]">
             <input id="toggle-editorial-notes" type="checkbox" class="rounded border-slate-300 text-[#2563eb] focus:ring-blue-500/30" />
             <span>Show editorial notes</span>
           </label>
@@ -230,7 +225,6 @@
       <div id="recent-pub-wrapper" class="space-y-4">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-base sm:text-lg font-semibold text-[#1e3a5f]">Recent Publications (2024–2026)</h3>
-          <span id="recent-pub-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200/70 tabular-nums"></span>
         </div>
         <div id="publications-recent" class="space-y-6">
           <!-- Populated dynamically -->
@@ -242,7 +236,6 @@
         <summary class="cursor-pointer px-6 py-4 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100/70 transition-colors">
           <div class="flex items-center gap-2.5">
             <span class="font-semibold text-[#1e3a5f] text-base sm:text-lg">Archived Publications (2023 &amp; Earlier)</span>
-            <span id="archive-pub-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600 tabular-nums"></span>
           </div>
           <svg class="accordion-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -254,7 +247,7 @@
       </details>
 
       <div id="pub-empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500 text-sm">
-        No publications match your search or filter. Try clearing your query.
+        No matching publications found.
       </div>
     </section>
 
@@ -275,7 +268,6 @@
         <summary class="cursor-pointer px-6 py-4 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100/70 transition-colors">
           <div class="flex items-center gap-2.5">
             <span class="font-semibold text-[#1e3a5f] text-base sm:text-lg">Completed Projects (2019–2023)</span>
-            <span id="archive-proj-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600 tabular-nums"></span>
           </div>
           <svg class="accordion-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -341,7 +333,7 @@
 
         <details class="mt-6 pt-4 border-t border-slate-100 group">
           <summary class="cursor-pointer flex items-center justify-between text-sm font-semibold text-[#1e3a5f] hover:text-[#2563eb] transition-colors py-1">
-            <span>Earlier Invited Talks (2023 &amp; Earlier) <span id="archive-talk-count" class="ml-1.5 text-xs font-normal text-slate-400 tabular-nums"></span></span>
+            <span>Earlier Invited Talks (2023 &amp; Earlier)</span>
             <svg class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -432,7 +424,7 @@
         dblp_url: "https://dblp.org/pid/143/1242.html",
         photo_url: "Yi_Fan_Tseng.jpg",
         bio: "Yi-Fan Tseng is an Associate Professor in the Department of Computer Science at National Chengchi University (NCCU), Taipei, Taiwan, where he leads the Applied Cryptography Lab. His research focuses on theoretical and applied cryptography, with particular emphasis on post-quantum cryptography, searchable encryption (PEKS/PAEKS), predicate encryption, provable security, and cryptanalysis, as well as identity-based and attribute-based encryption, proxy re-encryption, and digital signatures. His research has been published in leading international venues including IEEE Transactions on Dependable and Secure Computing, Computer Networks, Designs, Codes and Cryptography, Theoretical Computer Science, Computer Standards & Interfaces, Journal of Information Security and Applications, ACM Transactions on Sensor Networks, and ACM CCS (Poster).",
-        research_interests: "Post-Quantum Cryptography (Lattice-Based & Isogeny-Based Cryptography); Searchable Encryption (PEKS / PAEKS); Predicate Encryption, Identity-Based Encryption, and Attribute-Based Encryption; Provable Security and Cryptanalysis; Digital Signatures and Proxy Re-Encryption; Privacy-Preserving Protocols and Anamorphic Encryption",
+        research_interests: "Post-Quantum Cryptography; Searchable Encryption (PEKS/PAEKS); Predicate Encryption; Provable Security",
         footer: "© 2026 Yi-Fan Tseng | Department of Computer Science, National Chengchi University | yftseng@cs.nccu.edu.tw"
       },
 
@@ -908,37 +900,6 @@
       }
     }
 
-    function renderMetrics() {
-      const pubCounts = state.Publications.reduce((acc, p) => {
-        const k = String(p.type || "").toLowerCase();
-        if (k === "journal") acc.journal++;
-        else if (k === "conference") acc.conference++;
-        else if (k === "book") acc.book++;
-        return acc;
-      }, { journal: 0, conference: 0, book: 0 });
-
-      const items = [
-        {
-          label: "Publications",
-          value: state.Publications.length,
-          sub: `${pubCounts.journal} Journal · ${pubCounts.conference} Conf. · ${pubCounts.book} Book`
-        },
-        { label: "Research Projects", value: state.Projects.length, sub: "2019–2027 Grants" },
-        { label: "Courses", value: state.Courses.length, sub: "NCCU Teaching Materials" },
-        { label: "Talks & Service", value: state.Talks_Activities.length, sub: "Talks, Chairs & PC" },
-      ];
-
-      document.getElementById("metrics-strip").innerHTML = items
-        .map((item) => `
-          <div class="bg-white rounded-xl border border-[#e2e8f0] px-5 py-4 shadow-sm">
-            <div class="text-2xl sm:text-3xl font-bold text-[#1e3a5f] tabular-nums leading-none">${item.value}</div>
-            <div class="mt-1.5 text-xs font-semibold text-slate-600">${escapeHtml(item.label)}</div>
-            <div class="mt-0.5 text-[11px] text-slate-400 truncate">${escapeHtml(item.sub)}</div>
-          </div>
-        `)
-        .join("");
-    }
-
     function renderExperience() {
       const positions = state.Experience.filter((r) => String(r.category).toLowerCase() !== "education");
       const education = state.Experience.filter((r) => String(r.category).toLowerCase() === "education");
@@ -962,7 +923,6 @@
         return;
       }
       eduDetails.classList.remove("hidden");
-      document.getElementById("education-count").textContent = `(${education.length})`;
       document.getElementById("experience-education").innerHTML = education
         .map((ed) => `
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 border-b border-slate-100 last:border-b-0 pb-3 last:pb-0">
@@ -974,19 +934,6 @@
           </div>
         `)
         .join("");
-    }
-
-    function updatePubFilterPillCounts() {
-      const counts = {
-        All: state.Publications.length,
-        Journal: state.Publications.filter((p) => String(p.type).toLowerCase() === "journal").length,
-        Conference: state.Publications.filter((p) => String(p.type).toLowerCase() === "conference").length,
-        Book: state.Publications.filter((p) => String(p.type).toLowerCase() === "book").length,
-      };
-      document.querySelectorAll(".pub-filter-btn").forEach((btn) => {
-        const key = btn.dataset.filter;
-        btn.innerHTML = `${escapeHtml(key)} <span class="ml-1 opacity-75 tabular-nums">${counts[key] ?? 0}</span>`;
-      });
     }
 
     function groupByYearDesc(list) {
@@ -1013,7 +960,6 @@
             <div class="flex items-center gap-2.5 mb-3">
               <span class="text-xs font-bold tracking-wide px-2.5 py-1 rounded-md bg-[#1e3a5f] text-white tabular-nums">${escapeHtml(year)}</span>
               <span class="h-px flex-1 bg-slate-200"></span>
-              <span class="text-xs text-slate-400 tabular-nums">${pubs.length} ${pubs.length === 1 ? "entry" : "entries"}</span>
             </div>
             <ol class="space-y-3">
               ${pubs.map((pub) => {
@@ -1058,8 +1004,6 @@
     }
 
     function renderPublications() {
-      updatePubFilterPillCounts();
-
       const q = state.pubQuery.trim().toLowerCase();
       const filtered = state.Publications.filter((p) => {
         const matchesType = state.pubFilter === "All" || String(p.type).toLowerCase() === state.pubFilter.toLowerCase();
@@ -1085,13 +1029,6 @@
 
       recentEl.innerHTML = renderYearGroups(groupByYearDesc(recent));
       archiveEl.innerHTML = renderYearGroups(groupByYearDesc(archive));
-
-      document.getElementById("recent-pub-count").textContent = `${recent.length} ${recent.length === 1 ? "paper" : "papers"}`;
-      document.getElementById("archive-pub-count").textContent = `${archive.length} ${archive.length === 1 ? "paper" : "papers"}`;
-      document.getElementById("pub-result-summary").textContent =
-        filtered.length === state.Publications.length
-          ? `Showing all ${filtered.length} publications`
-          : `Showing ${filtered.length} of ${state.Publications.length} publications`;
 
       recentWrapper.classList.toggle("hidden", recent.length === 0);
       archiveDetails.classList.toggle("hidden", archive.length === 0);
@@ -1176,7 +1113,6 @@
 
       document.getElementById("projects-recent").innerHTML = recent.map(renderProjectCard).join("");
       document.getElementById("projects-archive").innerHTML = archive.map(renderProjectCard).join("");
-      document.getElementById("archive-proj-count").textContent = `${archive.length} projects`;
     }
 
     function renderTeaching() {
@@ -1276,7 +1212,6 @@
 
       document.getElementById("talks-recent").innerHTML = recentTalks.map(renderTalkRow).join("");
       document.getElementById("talks-archive").innerHTML = archiveTalks.map(renderTalkRow).join("");
-      document.getElementById("archive-talk-count").textContent = `(${archiveTalks.length})`;
     }
 
     function updateSyncStatusIndicator() {
@@ -1404,7 +1339,6 @@
     async function init() {
       // Render immediately with verified SITE_DATA fallback, then refresh live if CSV succeeds
       renderProfile();
-      renderMetrics();
       renderExperience();
       renderPublications();
       renderProjects();
@@ -1414,7 +1348,6 @@
 
       await syncGoogleSheets();
       renderProfile();
-      renderMetrics();
       renderExperience();
       renderPublications();
       renderProjects();
