@@ -210,9 +210,6 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
-          <span id="pub-result-summary">Showing all publications</span>
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none hover:text-[#1e3a5f]">
         <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
           <label class="inline-flex items-center gap-2 cursor-pointer select-none hover:text-[#1e3a5f]">
             <input id="toggle-editorial-notes" type="checkbox" class="rounded border-slate-300 text-[#2563eb] focus:ring-blue-500/30" />
@@ -224,7 +221,7 @@
       <!-- Recent Publications Header + List (year >= 2024, expanded by default) -->
       <div id="recent-pub-wrapper" class="space-y-4">
         <div class="flex items-center justify-between px-1">
-          <h3 class="text-base sm:text-lg font-semibold text-[#1e3a5f]">Recent Publications (2024–2026)</h3>
+          <h3 id="recent-pub-heading" class="text-base sm:text-lg font-semibold text-[#1e3a5f]">Recent Publications (2024–2026)</h3>
         </div>
         <div id="publications-recent" class="space-y-6">
           <!-- Populated dynamically -->
@@ -793,24 +790,41 @@
       return m ? Number(m[0]) : 0;
     }
 
-    function dateSortValue(str) {
+    function dateSortValue(str, fallbackYear = 0) {
       const s = String(str ?? "").trim();
       const full = s.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
       if (full) return Number(full[1]) * 10000 + Number(full[2]) * 100 + Number(full[3]);
       const ym = s.match(/(\d{4})[\/\-](\d{1,2})/);
       if (ym) return Number(ym[1]) * 10000 + Number(ym[2]) * 100;
       const monthNames = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
-      const y = extractYear(s);
+      const y = extractYear(s) || Number(fallbackYear || 0);
       const mm = s.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/);
-      return y * 10000 + (mm ? monthNames[mm[1]] * 100 : 0);
+      const dayMatch = s.match(/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z.]*\s+(\d{1,2})(?!\d)/i);
+      const day = dayMatch ? Number(dayMatch[1]) : 0;
+      return y * 10000 + (mm ? monthNames[mm[1]] * 100 : 0) + day;
     }
 
     function pubTypeRank(type) {
-      const t = String(type || "").toLowerCase();
+      const t = String(type || "").trim().toLowerCase();
       if (t === "journal") return 0;
-      if (t === "book") return 1;
-      if (t === "conference") return 2;
+      if (t === "conference") return 1;
+      if (t === "book") return 2;
       return 3;
+    }
+
+    function pubTypeMeta(type) {
+      const t = String(type || "").trim().toLowerCase();
+      if (t === "journal") {
+        return { key: "Journal", label: "Journal Papers", dotClass: "bg-[#2563eb]", textClass: "text-[#1e3a5f]" };
+      }
+      if (t === "conference") {
+        return { key: "Conference", label: "Conference Papers", dotClass: "bg-slate-400", textClass: "text-slate-600" };
+      }
+      if (t === "book") {
+        return { key: "Book", label: "Books / Monographs", dotClass: "bg-amber-600", textClass: "text-amber-800" };
+      }
+      const fallbackLabel = String(type || "Other").trim() || "Other";
+      return { key: fallbackLabel, label: fallbackLabel, dotClass: "bg-slate-300", textClass: "text-slate-600" };
     }
 
     function isTbdText(str) {
@@ -937,67 +951,110 @@
     }
 
     function groupByYearDesc(list) {
-      const sorted = [...list].sort((a, b) => {
-        const yd = Number(b.year || 0) - Number(a.year || 0);
-        if (yd !== 0) return yd;
-        const dd = dateSortValue(b.date) - dateSortValue(a.date);
-        if (dd !== 0) return dd;
-        return pubTypeRank(a.type) - pubTypeRank(b.type);
+      // Group strictly by year (desc), then fixed type order (Journal -> Conference -> Book),
+      // and within each (year, type) group sort by date (desc), keeping original row order on ties.
+      const withIndex = list.map((pub, idx) => ({ pub, idx }));
+      const yearMap = new Map();
+
+      withIndex.forEach((entry) => {
+        const yRaw = String(entry.pub.year ?? "").trim();
+        const yNum = Number(yRaw);
+        const yKey = yRaw && Number.isFinite(yNum) ? String(yNum) : "Other";
+        if (!yearMap.has(yKey)) yearMap.set(yKey, []);
+        yearMap.get(yKey).push(entry);
       });
-      const map = new Map();
-      sorted.forEach((pub) => {
-        const y = String(pub.year || "Other");
-        if (!map.has(y)) map.set(y, []);
-        map.get(y).push(pub);
+
+      const sortedYears = Array.from(yearMap.entries()).sort(([ya], [yb]) => {
+        if (ya === "Other") return 1;
+        if (yb === "Other") return -1;
+        return Number(yb) - Number(ya);
       });
-      return Array.from(map.entries());
+
+      return sortedYears.map(([year, entries]) => {
+        const typeMap = new Map();
+        entries.forEach((entry) => {
+          const meta = pubTypeMeta(entry.pub.type);
+          if (!typeMap.has(meta.key)) {
+            typeMap.set(meta.key, { meta, entries: [] });
+          }
+          typeMap.get(meta.key).entries.push(entry);
+        });
+
+        const fallbackYear = year === "Other" ? 0 : Number(year);
+        const typeGroups = Array.from(typeMap.values())
+          .sort((a, b) => pubTypeRank(a.meta.key) - pubTypeRank(b.meta.key))
+          .map(({ meta, entries: typeEntries }) => {
+            typeEntries.sort((a, b) => {
+              const dd = dateSortValue(b.pub.date, fallbackYear) - dateSortValue(a.pub.date, fallbackYear);
+              if (dd !== 0) return dd;
+              return a.idx - b.idx;
+            });
+            return { meta, pubs: typeEntries.map((e) => e.pub) };
+          });
+
+        return [year, typeGroups];
+      });
+    }
+
+    function renderPubCard(pub) {
+      const typeTrim = String(pub.type || "").trim();
+      const typeLower = typeTrim.toLowerCase();
+      const badgeClass =
+        typeLower === "journal"
+          ? "bg-blue-50 text-[#2563eb] border-blue-200"
+          : typeLower === "book"
+          ? "bg-amber-50 text-amber-800 border-amber-200"
+          : "bg-slate-100 text-slate-600 border-slate-200";
+      const rawNote = pub.notes || pub.note || "";
+      const noteClean = String(rawNote).replace(/^\*\s*Corresponding author;?\s*/i, "").trim();
+      const hasUrl = Boolean(pub.url && String(pub.url).trim());
+      return `
+        <li class="bg-white rounded-xl border border-[#e2e8f0] p-4 sm:p-5 hover:border-slate-300 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(typeTrim)}</span>
+              ${pub.date ? `<span class="text-xs text-slate-400 tabular-nums">${escapeHtml(pub.date)}</span>` : ""}
+            </div>
+            ${hasUrl ? `
+              <a href="${escapeHtml(String(pub.url).trim())}" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200 hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] transition-colors inline-flex items-center gap-1">
+                Paper / DOI ↗
+              </a>` : ""}
+          </div>
+          <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-snug">“${escapeHtml(pub.title)}”</p>
+          <p class="text-xs sm:text-[13px] text-slate-600 mt-1.5">${highlightSelf(pub.authors)}</p>
+          <p class="text-xs text-slate-500 mt-1">
+            <span class="italic">${escapeHtml(pub.venue)}</span>${pub.details ? `, ${escapeHtml(pub.details)}` : ""}
+          </p>
+          ${noteClean ? `
+            <div class="editorial-note mt-2 items-center gap-1.5 text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
+              Note: ${escapeHtml(noteClean)}
+            </div>` : ""}
+        </li>
+      `;
     }
 
     function renderYearGroups(groups) {
       return groups
-        .map(([year, pubs]) => `
+        .map(([year, typeGroups]) => `
           <div>
             <div class="flex items-center gap-2.5 mb-3">
               <span class="text-xs font-bold tracking-wide px-2.5 py-1 rounded-md bg-[#1e3a5f] text-white tabular-nums">${escapeHtml(year)}</span>
               <span class="h-px flex-1 bg-slate-200"></span>
             </div>
-            <ol class="space-y-3">
-              ${pubs.map((pub) => {
-                const typeLower = String(pub.type || "").toLowerCase();
-                const badgeClass =
-                  typeLower === "journal"
-                    ? "bg-blue-50 text-[#2563eb] border-blue-200"
-                    : typeLower === "book"
-                    ? "bg-amber-50 text-amber-800 border-amber-200"
-                    : "bg-slate-100 text-slate-600 border-slate-200";
-                const noteClean = String(pub.notes || "").replace(/^\*\s*Corresponding author;?\s*/i, "").trim();
-                const hasUrl = Boolean(pub.url && String(pub.url).trim());
-                return `
-                  <li class="bg-white rounded-xl border border-[#e2e8f0] p-4 sm:p-5 hover:border-slate-300 transition-colors">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(pub.type)}</span>
-                        ${pub.date ? `<span class="text-xs text-slate-400 tabular-nums">${escapeHtml(pub.date)}</span>` : ""}
-                      </div>
-                      ${hasUrl ? `
-                        <a href="${escapeHtml(String(pub.url).trim())}" target="_blank" rel="noopener noreferrer"
-                          class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200 hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] transition-colors inline-flex items-center gap-1">
-                          Paper / DOI ↗
-                        </a>` : ""}
-                    </div>
-                    <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-snug">“${escapeHtml(pub.title)}”</p>
-                    <p class="text-xs sm:text-[13px] text-slate-600 mt-1.5">${highlightSelf(pub.authors)}</p>
-                    <p class="text-xs text-slate-500 mt-1">
-                      <span class="italic">${escapeHtml(pub.venue)}</span>${pub.details ? `, ${escapeHtml(pub.details)}` : ""}
-                    </p>
-                    ${noteClean ? `
-                      <div class="editorial-note mt-2 items-center gap-1.5 text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
-                        Note: ${escapeHtml(noteClean)}
-                      </div>` : ""}
-                  </li>
-                `;
-              }).join("")}
-            </ol>
+            <div class="space-y-5">
+              ${typeGroups.map(({ meta, pubs }) => `
+                <div>
+                  <h4 class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider ${meta.textClass} mb-2.5 pl-0.5">
+                    <span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span>
+                    ${escapeHtml(meta.label)}
+                  </h4>
+                  <ol class="space-y-3">
+                    ${pubs.map(renderPubCard).join("")}
+                  </ol>
+                </div>
+              `).join("")}
+            </div>
           </div>
         `)
         .join("");
@@ -1006,11 +1063,11 @@
     function renderPublications() {
       const q = state.pubQuery.trim().toLowerCase();
       const filtered = state.Publications.filter((p) => {
-        const matchesType = state.pubFilter === "All" || String(p.type).toLowerCase() === state.pubFilter.toLowerCase();
+        const matchesType = state.pubFilter === "All" || String(p.type || "").trim().toLowerCase() === state.pubFilter.toLowerCase();
         if (!matchesType) return false;
         if (!q) return true;
         return (
-          String(p.year).includes(q) ||
+          String(p.year || "").includes(q) ||
           String(p.title || "").toLowerCase().includes(q) ||
           String(p.authors || "").toLowerCase().includes(q) ||
           String(p.venue || "").toLowerCase().includes(q) ||
@@ -1018,8 +1075,20 @@
         );
       });
 
-      const recent = filtered.filter((p) => Number(p.year) >= 2024);
-      const archive = filtered.filter((p) => Number(p.year) <= 2023);
+      const recent = filtered.filter((p) => {
+        const y = Number(String(p.year ?? "").trim());
+        return Number.isFinite(y) && y >= 2024;
+      });
+      const archive = filtered.filter((p) => {
+        const y = Number(String(p.year ?? "").trim());
+        return !Number.isFinite(y) || y <= 2023;
+      });
+
+      const recentHeading = document.getElementById("recent-pub-heading");
+      if (recentHeading && recent.length > 0) {
+        const maxRecentYear = Math.max(2026, ...recent.map((p) => Number(String(p.year ?? "").trim()) || 0));
+        recentHeading.textContent = `Recent Publications (2024–${maxRecentYear})`;
+      }
 
       const recentWrapper = document.getElementById("recent-pub-wrapper");
       const recentEl = document.getElementById("publications-recent");
@@ -1079,13 +1148,13 @@
           <dl class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
             <div class="flex justify-between gap-3">
               <dt class="text-slate-400 shrink-0">Agency</dt>
-              <dd class="text-right">${escapeHtml(proj.agency)}</dd>
+              <dd class="text-right">${escapeHtml(proj.agency || proj.funding_source || "")}</dd>
             </div>
-            ${proj.grant_no ? `
+            ${(proj.grant_no || proj.grant_number) ? `
               <div class="flex justify-between gap-3 items-center">
                 <dt class="text-slate-400 shrink-0">Grant No.</dt>
                 <dd class="text-right">
-                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(proj.grant_no)}</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(proj.grant_no || proj.grant_number)}</span>
                 </dd>
               </div>` : ""}
             <div class="flex justify-between gap-3">
@@ -1094,13 +1163,13 @@
             </div>
             <div class="flex justify-between gap-3">
               <dt class="text-slate-400 shrink-0">Total Funds</dt>
-              <dd class="text-right font-semibold text-slate-700 tabular-nums">${formatNTD(proj.funds)}</dd>
+              <dd class="text-right font-semibold text-slate-700 tabular-nums">${formatNTD(proj.funds !== undefined && proj.funds !== "" ? proj.funds : proj.total_funds_ntd)}</dd>
             </div>
           </dl>
 
-          ${proj.notes ? `
+          ${(proj.notes || proj.note) ? `
             <div class="editorial-note mt-3 items-center text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
-              Note: ${escapeHtml(proj.notes)}
+              Note: ${escapeHtml(proj.notes || proj.note)}
             </div>` : ""}
         </article>
       `;
@@ -1144,10 +1213,12 @@
 
     function renderTalkRow(t) {
       const topic = t.role_or_topic || t.title || "";
-      const dateTbd = isTbdText(t.date);
+      const rawDate = t.date || t.date_or_year || "";
+      const rawNote = t.notes || t.note || "";
+      const dateTbd = isTbdText(rawDate);
       const titleTbd = isTbdText(topic);
       const venueTbd = isTbdText(t.venue);
-      const cleanDate = dateTbd ? String(t.date).replace(/[\[\]]/g, "") : t.date;
+      const cleanDate = dateTbd ? String(rawDate).replace(/[\[\]]/g, "") : rawDate;
       const cleanVenue = venueTbd ? "Venue pending confirmation" : t.venue;
 
       return `
@@ -1163,9 +1234,9 @@
                 }
               </div>
               <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(cleanVenue)}${t.location ? ` · <span class="text-slate-400">${escapeHtml(t.location)}</span>` : ""}</p>
-              ${(t.notes || titleTbd) ? `
+              ${(rawNote || titleTbd) ? `
                 <div class="editorial-note mt-1.5 items-center text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
-                  ${escapeHtml(t.notes || topic)}
+                  ${escapeHtml(rawNote || topic)}
                 </div>` : ""}
             </div>
           </div>
@@ -1182,7 +1253,7 @@
         .map((a) => `
           <li class="leading-relaxed flex flex-col">
             <span class="font-semibold text-[#1e3a5f]">${escapeHtml(a.role_or_topic || a.title)}</span>
-            <span class="text-xs text-slate-500 mt-0.5">${escapeHtml(a.venue)}${a.location ? `, ${escapeHtml(a.location)}` : ""} (${escapeHtml(a.date)})</span>
+            <span class="text-xs text-slate-500 mt-0.5">${escapeHtml(a.venue)}${a.location ? `, ${escapeHtml(a.location)}` : ""} (${escapeHtml(a.date || a.date_or_year || "")})</span>
           </li>
         `)
         .join("");
@@ -1199,16 +1270,16 @@
                 ${showSessionTitle ? `<span class="font-medium text-[#1e3a5f]">${escapeHtml(topic)}</span> — ` : ""}
                 ${titleTbd ? `<span class="inline-flex text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 mr-1">TBD</span>` : ""}
                 <span>${escapeHtml(s.venue)}</span>
-                <span class="text-xs text-slate-400"> (${escapeHtml(s.date)})</span>
-                ${s.notes ? `<div class="editorial-note ml-1 items-center text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">${escapeHtml(s.notes)}</div>` : ""}
+                <span class="text-xs text-slate-400"> (${escapeHtml(s.date || s.date_or_year || "")})</span>
+                ${(s.notes || s.note) ? `<div class="editorial-note ml-1 items-center text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">${escapeHtml(s.notes || s.note)}</div>` : ""}
               </div>
             </li>
           `;
         })
         .join("");
 
-      const recentTalks = talks.filter((t) => extractYear(t.date) >= 2024);
-      const archiveTalks = talks.filter((t) => extractYear(t.date) < 2024);
+      const recentTalks = talks.filter((t) => extractYear(t.date || t.date_or_year || "") >= 2024);
+      const archiveTalks = talks.filter((t) => extractYear(t.date || t.date_or_year || "") < 2024);
 
       document.getElementById("talks-recent").innerHTML = recentTalks.map(renderTalkRow).join("");
       document.getElementById("talks-archive").innerHTML = archiveTalks.map(renderTalkRow).join("");
